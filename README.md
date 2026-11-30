@@ -1,80 +1,350 @@
-Name: Prithviraj Jagdale
-Email: YOUR EMAIL
-Video: YOUR UNLISTED VIDEO LINK
-Run: python -m src.cli PATH_TO_PACK
+# Ridgeline Data-Quality Checker
 
-# Ridgeline data-quality checker
+**Name:** Prithviraj Jagdale  
+**Email:** prithviraj.jagdale@mitwpu.edu.in  
+**Demonstration Video:** https://github.com/user-attachments/assets/f6bb50fe-b31a-48f6-a859-ef9d771250d6
 
-## Run
-    pip install -r requirements.txt
-    python -m src.cli PATH_TO_PACK                 # writes flags.csv and analysis.json to the current folder
-    python -m src.cli PATH_TO_PACK --out DIR
-    python -m src.cli PATH_TO_PACK --gps-corrections-only   # exclude, rather than correct, pressure and wind faults
-    python -m pytest -q tests                      # add PACK=PATH_TO_PACK to include the supplied-pack test
+## 1. Project Overview
 
-To run from another folder, set PYTHONPATH to the project folder. The pack is only read; writing inside it is refused.
+The Ridgeline Data-Quality Checker is a Python-based system designed to identify, evaluate and classify data-quality issues across a network of eight environmental monitoring stations.
 
-Needs Python 3.10+ and `pip install -r requirements.txt` first. The command writes `flags.csv` (and `analysis.json`)
-into the folder you run it from; set `PYTHONPATH` to the repo folder if you run it from somewhere else.
+It analyses station observations, GPS records, sensor behaviour, temporal consistency, physical measurements and cross-station relationships to identify potentially faulty readings.
 
-## Layout
-    src/cli.py          command line
-    src/pipeline.py     order of the checks
-    src/config.py       every threshold (echoed into analysis.json)
-    src/loader.py       file discovery
-    src/schema.py       schema validation of damaged files
-    src/temporal.py     clock offset, off-grid stamps, gaps, duplicates
-    src/gps.py          NMEA RMC/GGA, fix quality, position and elevation
-    src/physical.py     ranges, missing values, rain tips, night irradiance
-    src/sensors.py      spikes, flatlines, saturated humidity
-    src/crossval.py     pressure steps, wind scale/direction, temperature bias, rain, sunshine, outliers
-    src/network.py      stations on a common time grid
-    src/maintenance.py  log parsing and correlation
-    src/classify.py     final exclude/correct/keep decision and de-duplication
-    src/flags.py, analysis.py   the two outputs
-    src/stats.py        runs and change points
+Each detected issue receives one of three decisions:
 
-## Outputs
-flags.csv: `station_id,channel,start_utc,end_utc,issue,action,note`. channel is a data column, `all` or `metadata`.
-Times are UTC after any clock correction; both ends are inclusive.
-analysis.json: observation counts, coverage, missing data, flag summaries, station and channel metrics, evidence,
-GPS statistics, bad rows, maintenance correlation, warnings and the thresholds used.
-flags.csv does not carry numeric corrections separately; they are in each note and in analysis.json (`flags[].correction`).
+- **Exclude:** Data is considered unusable based on sufficient evidence.
+- **Correct:** Data can be repaired using a deterministic, high-confidence correction.
+- **Keep:** Data is unusual but plausible, or the available evidence is insufficient to justify exclusion or correction.
 
-## Decision rules
-- exclude: values are unusable with adequate evidence.
-- correct: only with high confidence and a deterministic fix: GPS-measured clock offset or position, a pressure step,
-  a wind change matching a unit factor, or removal of exactly repeated rows. Weaker cases are excluded
-  (data) or kept (station metadata).
-- keep: unusual but plausible, or not enough evidence. Keeps are observations, not faults.
-- Maintenance notes only annotate flags. They never decide an onset, a trusted side or an action.
+The system generates two main outputs: `flags.csv` and `analysis.json`.
 
-## Handling bad input
-An unusable station file gives an `exclude` flag on `all` and the run continues. Rows with the wrong field count lose
-their measurements. Missing GPS, stations.csv or the log produce warnings and skip the checks that need them.
-The run stops only if the pack, data/ or every station file is unusable.
+## 2. Dataset Location
 
-## Limits
-- Cross-station checks need at least 4 stations and assume most of them are healthy.
-- Thresholds are engineering choices, not calibrated on labelled data.
-- A slowly growing temperature bias is detected some days after it starts; its onset is uncertain.
-- Without usable GPS a clock offset cannot be sized.
-- One reporting interval (the most common) is used for all stations.
-- The maintenance log must use `YYYY-MM-DD  STATION  text` lines.
-- `--gps-corrections-only` still removes exactly repeated rows, since that changes no values.
+The supplied dataset has been extracted locally at:
 
-## What each check does (short)
-- Clock: GPS RMC time vs logger stamps gives a clock offset (corrected only when GPS confirms it); off-grid stamps, gaps, repeated rows.
-- Position: median valid GPS fix vs stations.csv; GPS wins, receiver altitude confirms the right station.
-- Physical: range limits, missing values, rain tip size, irradiance at night.
-- Single sensor: isolated spikes (-40 / 85 style error codes), flat-lined values, humidity pinned at saturation.
-- Against the network: pressure steps (after elevation reduction), wind scale/direction, slow sun-linked temperature bias,
-  rain gauge blocked then dumped, extreme-but-real events (kept when neighbours show it too).
-- Maintenance notes only annotate a flag. They never choose its start, side or action.
+```text
+/Users/prithvirajjagdale/Downloads/ridgeline_data_pack
+```
 
-## Not done / honest limits
-- The report (report.html / report.pdf) is a separate deliverable, see the report file at the repo root.
-- Thresholds were set by looking at the supplied pack, not calibrated on labelled data. The synthetic packs share assumptions
-  with the checker, so they flatter it. It has never seen a second real pack.
-- Onsets of the slow temperature bias and of the rain blockage cannot be fixed exactly from the data.
-- Mixed logging intervals and very large packs are untested.
+The dataset contains:
+
+```text
+ridgeline_data_pack/
+├── data/
+│   ├── S01.csv
+│   ├── S02.csv
+│   ├── S03.csv
+│   ├── S04.csv
+│   ├── S05.csv
+│   ├── S06.csv
+│   ├── S07.csv
+│   └── S08.csv
+├── gps/
+│   ├── S01.nmea
+│   ├── S02.nmea
+│   └── ...
+├── maintenance_log.md
+├── README.md
+└── stations.csv
+```
+
+The pipeline reads the supplied dataset without modifying its contents.
+
+## 3. Requirements
+
+- Python 3.10 or newer
+- pip
+- macOS, Linux or another supported Python environment
+
+Python dependencies are listed in `requirements.txt`.
+
+## 4. Installation and Execution
+
+### Clone the repository
+
+```bash
+git clone https://github.com/pr1thvi16/Prithviraj-jagdale.git
+cd Prithviraj-jagdale
+```
+
+### Create and activate a virtual environment
+
+For macOS:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+### Install dependencies
+
+```bash
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
+
+### Run the complete pipeline
+
+The dataset path used for this submission is:
+
+```bash
+python -m src.cli /Users/prithvirajjagdale/Downloads/ridgeline_data_pack
+```
+
+The command analyses all available station data and writes the following files into the current working directory:
+
+```text
+flags.csv
+analysis.json
+```
+
+### Additional execution options
+
+Run with a custom output directory:
+
+```bash
+python -m src.cli /Users/prithvirajjagdale/Downloads/ridgeline_data_pack --out DIR
+```
+
+Run GPS-corrections-only mode:
+
+```bash
+python -m src.cli /Users/prithvirajjagdale/Downloads/ridgeline_data_pack --gps-corrections-only
+```
+
+In GPS-corrections-only mode, pressure and wind faults are excluded rather than corrected. Exactly repeated rows are still removed.
+
+**Note:** The absolute dataset path above is specific to my Mac. When running on another machine, replace it with the location of the extracted dataset.
+
+## 5. Running Tests
+
+The project uses pytest for automated testing.
+
+Run:
+
+```bash
+python -m pytest -q tests
+```
+
+To include the supplied-dataset test:
+
+```bash
+PACK=/Users/prithvirajjagdale/Downloads/ridgeline_data_pack python -m pytest -q tests
+```
+
+### Local verification
+
+The implementation was executed against the supplied dataset.
+
+Recorded results:
+
+- 8 monitoring stations analysed.
+- 21 flags generated.
+- 9 exclude decisions.
+- 5 correct decisions.
+- 7 keep decisions.
+- 58 tests passed.
+- 1 test skipped.
+
+The test run completed successfully in approximately 34.74 seconds.
+
+## 6. Project Structure
+
+```text
+Prithviraj-jagdale/
+│
+├── src/
+│   ├── cli.py
+│   ├── pipeline.py
+│   ├── config.py
+│   ├── loader.py
+│   ├── schema.py
+│   ├── temporal.py
+│   ├── gps.py
+│   ├── physical.py
+│   ├── sensors.py
+│   ├── crossval.py
+│   ├── network.py
+│   ├── maintenance.py
+│   ├── classify.py
+│   ├── flags.py
+│   ├── analysis.py
+│   └── stats.py
+│
+├── tests/
+├── ai_logs/
+├── web/
+├── requirements.txt
+├── README.md
+├── DECISIONS.md
+├── VALIDATION.md
+├── flags.csv
+└── analysis.json
+```
+
+### Main modules
+
+| Module | Responsibility |
+|---|---|
+| cli.py | Command-line interface |
+| pipeline.py | Coordinates the complete checking pipeline |
+| config.py | Stores detection thresholds |
+| loader.py | Discovers and loads station files |
+| schema.py | Validates input data structure |
+| temporal.py | Detects clock offsets, gaps and duplicates |
+| gps.py | Processes NMEA GPS records |
+| physical.py | Checks physical measurement constraints |
+| sensors.py | Detects spikes, flatlines and saturation |
+| crossval.py | Performs cross-station comparisons |
+| network.py | Aligns stations on a common time grid |
+| maintenance.py | Parses maintenance records |
+| classify.py | Assigns final exclude, correct or keep decisions |
+| flags.py | Generates the CSV output |
+| analysis.py | Generates the JSON analysis report |
+| stats.py | Analyses runs and change points |
+
+## 7. Data-Quality Checks
+
+The checker uses several complementary methods.
+
+### Temporal validation
+
+- Detects incorrect logger clock offsets.
+- Identifies off-grid timestamps.
+- Detects missing observation periods.
+- Identifies repeated records.
+
+### GPS validation
+
+- Parses NMEA RMC and GGA records.
+- Checks GPS fix quality.
+- Compares GPS-derived position with station metadata.
+- Uses GPS altitude as supporting evidence for station identification.
+- Determines logger clock offsets when GPS evidence is sufficient.
+
+### Physical validation
+
+- Checks measurement ranges.
+- Identifies missing values.
+- Validates rain gauge tip sizes.
+- Detects irradiance measurements recorded at night.
+
+### Individual sensor validation
+
+- Detects isolated sensor spikes.
+- Identifies flat-lined sensor readings.
+- Detects humidity values pinned at saturation.
+
+### Cross-station validation
+
+- Detects pressure-level shifts.
+- Identifies wind speed scaling and direction issues.
+- Detects gradual sunshine-linked temperature bias.
+- Identifies blocked rain gauges followed by sudden dumping.
+- Distinguishes extreme but genuine weather events from sensor faults using neighbouring stations.
+
+### Maintenance correlation
+
+Maintenance records are used to annotate relevant findings.
+
+They do not independently determine fault onset, trusted measurements or final classification decisions.
+
+## 8. Output Files
+
+### flags.csv
+
+Contains the final data-quality decisions.
+
+Columns:
+
+```text
+station_id,channel,start_utc,end_utc,issue,action,note
+```
+
+The channel identifies the affected measurement, `all` or `metadata`.
+
+Start and end timestamps are expressed in UTC after any clock correction. Both endpoints are inclusive.
+
+### analysis.json
+
+Contains detailed analysis information, including:
+
+- Observation counts.
+- Data coverage.
+- Missing data statistics.
+- Flag summaries.
+- Station-level and channel-level metrics.
+- Supporting evidence.
+- GPS statistics.
+- Invalid rows.
+- Maintenance correlations.
+- Warnings.
+- Detection thresholds.
+
+Numeric corrections are recorded in the flag notes and in `analysis.json` under `flags[].correction`. They are not provided as separate numeric columns in `flags.csv`.
+
+## 9. Decision Rules
+
+The classification system follows three main principles.
+
+**Exclude**
+
+Used when measurements are considered unusable and sufficient evidence supports exclusion.
+
+**Correct**
+
+Used only when a deterministic, high-confidence correction is available, including:
+
+- GPS-confirmed logger clock offsets.
+- GPS-confirmed station positions.
+- Confirmed pressure-level shifts.
+- Wind scaling consistent with a known unit conversion.
+- Removal of exactly repeated rows.
+
+**Keep**
+
+Used when observations are unusual but plausible, or when the available evidence is insufficient to justify a correction or exclusion.
+
+Maintenance notes only provide supporting context. They do not determine classification decisions.
+
+## 10. Handling Invalid or Missing Input
+
+The system is designed to handle damaged or incomplete input files.
+
+- An unusable station file receives an `exclude` flag for `all`, while the pipeline continues.
+- Rows with an incorrect number of fields lose their measurements.
+- Missing GPS data produces warnings and skips GPS-dependent checks.
+- Missing `stations.csv` produces warnings and skips dependent checks.
+- Missing maintenance logs produce warnings and skip maintenance correlation.
+- Execution stops only when the dataset, its `data/` directory or all station files are unusable.
+
+## 11. Limitations and Assumptions
+
+The following limitations apply to the current implementation:
+
+1. Cross-station checks require at least four stations and assume that most stations are healthy.
+2. Detection thresholds are engineering choices and have not been calibrated using labelled fault data.
+3. Slowly increasing temperature bias can be detected several days after it begins, so the exact onset remains uncertain.
+4. Clock offsets cannot be reliably sized without usable GPS information.
+5. The most common reporting interval is used as the common interval across stations.
+6. Maintenance logs must follow the `YYYY-MM-DD  STATION  text` format.
+7. Mixed logging intervals and very large datasets have not been fully tested.
+8. The supplied synthetic packs share assumptions with the checker and therefore do not establish independent real-world generalisation.
+9. The implementation has not yet been validated against a second independent real-world dataset.
+
+## 12. Additional Deliverables
+
+The repository also contains:
+
+- `DECISIONS.md` – decision rationale and operational recommendations.
+- `VALIDATION.md` – validation information.
+- `flags.csv` – generated data-quality flags.
+- `analysis.json` – detailed analysis output.
+
+The report (`report.html` or `report.pdf`) is a separate deliverable.
+
+---
+
+**Submission:** Prithviraj Jagdale  
+**Email:** prithviraj.jagdale@mitwpu.edu.in  
+**Video Demonstration:** https://github.com/user-attachments/assets/f6bb50fe-b31a-48f6-a859-ef9d771250d6
