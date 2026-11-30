@@ -8,3 +8,4 @@ __pycache__/
 /gps/
 /stations.csv
 /maintenance_log.md
+.vercel
