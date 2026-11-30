@@ -1,4 +1,4 @@
-Name: YOUR FULL NAME
+Name: Prithviraj Jagdale
 Email: YOUR EMAIL
 Video: YOUR UNLISTED VIDEO LINK
 Run: python -m src.cli PATH_TO_PACK
