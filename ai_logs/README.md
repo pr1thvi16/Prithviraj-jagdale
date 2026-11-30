@@ -1,1 +1,2 @@
-Put the complete, untidied exports of every AI chat used for this project here (share links or PDFs), from the first prompt on.
+https://claude.ai/share/1d68af2f-308e-4d4f-a1dd-8c94077f9db0
+https://share.gemini.google/dtzxWh1nB0NE
