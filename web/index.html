@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f7f8f6" />
+  <meta name="description" content="Ridgeline — weather station quality, made clear." />
+  <title>Ridgeline — Station intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#/overview" aria-label="Ridgeline overview"><span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 23.5 12.1 9l4.3 7 3.4-5.2L28 23.5H4Z"/><path d="m9.2 23.5 5-8.8 2.2 3.5 2.8-4.3 5.4 9.6"/></svg></span><span>ridgeline<span class="brand-dot">.</span></span></a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="primary-nav" aria-label="Main navigation">
+        <a href="#/overview" data-route="overview"><span class="nav-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="11" width="7" height="10" rx="2"/><rect x="3" y="14" width="8" height="7" rx="2"/></svg></span>Overview</a>
+        <a href="#/flags" data-route="flags"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M5 21V5m0 1c5-4 9 4 14 0v10c-5 4-9-4-14 0"/></svg></span>Flag explorer<span class="nav-count" id="nav-flag-count">—</span></a>
+        <a href="#/stations" data-route="stations"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M4 21V10l8-6 8 6v11M2 21h20M9 21v-6h6v6M8 11h.01M16 11h.01"/></svg></span>Stations</a>
+      </nav>
+      <div class="sidebar-divider"></div>
+      <div class="workspace-label">YOUR DATA</div>
+      <a class="upload-link" href="#/import"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></span>Import a report</a>
+      <div class="sidebar-bottom"><div class="status-pill"><span></span>All systems operational</div><div class="profile"><div class="avatar">RJ</div><div><strong>Ridgeline</strong><small>Field operations</small></div><button class="icon-button profile-more" aria-label="Account options">···</button></div></div>
+    </aside>
+    <div class="mobile-overlay" id="mobile-overlay"></div>
+    <main class="main-area">
+      <header class="topbar"><button class="icon-button menu-toggle" id="menu-toggle" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="breadcrumb"><span>Workspace</span><span class="crumb-sep">/</span><strong id="page-title">Overview</strong></div><div class="topbar-actions"><span class="updated-label" id="updated-label">Live report</span><button class="icon-button topbar-icon" id="refresh-button" aria-label="Refresh report" title="Reload bundled report"><svg viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9A7 7 0 0 1 18 6l2 6M4 12l2 6a7 7 0 0 0 12.4-3"/></svg></button><a href="#/import" class="button button-dark topbar-cta"><span class="plus">+</span> Import report</a></div></header>
+      <div id="page-content" class="page-content" tabindex="-1"></div>
+      <footer class="footer"><span>Ridgeline <span class="footer-dot">●</span> Weather data quality</span><span>Built for the people who watch the weather.</span></footer>
+    </main>
+  </div>
+  <input type="file" id="analysis-file" accept="application/json,.json" hidden />
+  <input type="file" id="flags-file" accept="text/csv,.csv" hidden />
+  <script src="./assets/app.js" defer></script>
+</body>
+</html>
