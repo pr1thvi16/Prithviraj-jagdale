@@ -1,0 +1,2401 @@
+{
+  "meta": {
+    "tool": "ridgeline-checker",
+    "version": "1.0.0",
+    "pack": "pack",
+    "stations": 8,
+    "interval_min": 10,
+    "period_start": "2025-03-01 00:00",
+    "period_end": "2025-04-11 23:50",
+    "expected_samples_per_station": 6048
+  },
+  "config": {
+    "default_interval_min": 10,
+    "allowed_corrections": [
+      "clock",
+      "position",
+      "elevation",
+      "duplicate",
+      "pressure_step",
+      "wind_scale"
+    ],
+    "min_network_stations": 4,
+    "temp_limits": [
+      -60.0,
+      60.0
+    ],
+    "rh_max": 100.0,
+    "wind_max_kmh": 150.0,
+    "rain_max_per_interval_mm": 30.0,
+    "ghi_max": 1400.0,
+    "pressure_window_hpa": 60.0,
+    "pressure_abs_limits": [
+      300.0,
+      1100.0
+    ],
+    "missing_run_min_samples": 1,
+    "rain_tip_mm": 0.2,
+    "ghi_night_max": 25.0,
+    "ghi_night_elevation_deg": -6.0,
+    "ghi_night_persistent_nights": 3,
+    "timestamp_max_days_from_median": 400,
+    "spike_thresholds": {
+      "temp_c": 8.0,
+      "pressure_hpa": 6.0,
+      "rh_pct": 45.0
+    },
+    "spike_max_len": 2,
+    "stuck_min_samples": {
+      "temp_c": 36,
+      "pressure_hpa": 36,
+      "wind_dir_deg": 72,
+      "wind_kmh": 24
+    },
+    "rh_pinned_level": 99.0,
+    "rh_pinned_min_samples": 36,
+    "rh_neighbour_saturation_share": 0.35,
+    "clock_tolerance_min": 2.0,
+    "clock_min_fixes": 5,
+    "clock_min_run_fixes": 3,
+    "gps_min_satellites": 4,
+    "gps_max_hdop": 5.0,
+    "gps_max_offset_days": 7.0,
+    "position_tolerance_km": 1.0,
+    "elevation_tolerance_m": 50.0,
+    "shift_min_segment_samples": 144,
+    "pressure_min_step_hpa": 1.5,
+    "pressure_high_conf_step_hpa": 2.0,
+    "scale_min_segment_samples": 432,
+    "scale_min_log_delta": 0.3,
+    "scale_unit_tolerance": 0.05,
+    "scale_corr_tolerance": 0.15,
+    "bias_min_effect_c_per_kwm2": 2.5,
+    "bias_max_sse_ratio": 0.65,
+    "bias_onset_window_days": 5,
+    "bias_onset_floor_c": 1.0,
+    "clog_dump_floor_mm": 3.0,
+    "clog_dump_factor": 3.0,
+    "silent_min_neighbour_mm": 15.0,
+    "silent_min_wet_samples": 24,
+    "abrupt_thresholds": {
+      "temp_c": 8.0,
+      "pressure_hpa": 6.0
+    },
+    "outlier_thresholds": {
+      "temp_c": 10.0,
+      "pressure_hpa": 5.0
+    },
+    "outlier_min_z": 6.0,
+    "outlier_min_samples": 3,
+    "vane_min_shift_deg": 45.0,
+    "vane_min_days": 5,
+    "vane_min_wind_kmh": 5.0,
+    "ghi_dark_ratio": 0.2,
+    "ghi_dark_min_samples": 12,
+    "ghi_daily_ratio": 0.5,
+    "ghi_daily_min_days": 3,
+    "keep_min_z": 3.0,
+    "keep_neighbour_share": 0.75,
+    "keep_max_per_channel": 2,
+    "solar_clock_flag_min": 45.0
+  },
+  "warnings": [],
+  "utc_offset_inference": {
+    "estimates": [
+      {
+        "station_id": "S02",
+        "event_utc": "2025-03-21 17:20",
+        "local_hour": 11,
+        "offset_h": 6.33
+      },
+      {
+        "station_id": "S04",
+        "event_utc": "2025-04-02 16:10",
+        "local_hour": 10,
+        "offset_h": 6.17
+      }
+    ],
+    "median_offset_h": 6.25,
+    "note": "UTC minus local; positive means local clock is behind UTC"
+  },
+  "network": {
+    "flags": 21,
+    "by_action": {
+      "exclude": 9,
+      "correct": 5,
+      "keep": 7
+    },
+    "by_issue": {
+      "daytime warm bias (sun-linked)": 1,
+      "extreme but real": 6,
+      "gap in records": 1,
+      "humidity pinned at saturation": 1,
+      "install-sheet position disagrees with GPS": 1,
+      "isolated spike": 4,
+      "logger clock wrong": 1,
+      "possible early stage of warm bias": 1,
+      "pressure level shifted": 1,
+      "rain gauge blocked, then dumped": 1,
+      "repeated rows": 1,
+      "sensor stuck at one value": 1,
+      "wind speed scale changed": 1
+    }
+  },
+  "stations": {
+    "S01": {
+      "evidence_summary": [
+        {
+          "issue": "extreme but real",
+          "channel": "pressure_hpa",
+          "action": "keep",
+          "confidence": "high",
+          "start_utc": "2025-03-14 08:30",
+          "end_utc": "2025-03-14 14:30",
+          "summary": "pressure_hpa reaches 683.5 here, far outside this station's usual range, but 7 of 7 neighbours are also at an extreme of their own range within 3 h (weather, not a fault)."
+        },
+        {
+          "issue": "extreme but real",
+          "channel": "rain_mm",
+          "action": "keep",
+          "confidence": "high",
+          "start_utc": "2025-03-29 06:40",
+          "end_utc": "2025-03-29 12:40",
+          "summary": "6-hour rain total reaches 14.4 here, far outside this station's usual range, but 6 of 7 neighbours are also at an extreme of their own range within 3 h (weather, not a fault)."
+        }
+      ],
+      "bad_rows": [],
+      "name": "Saddle Ridge Hut",
+      "sheet": {
+        "lat": 39.8946,
+        "lon": -105.5649,
+        "elevation_m": 2913.0
+      },
+      "rows": {
+        "raw": 6048,
+        "unique_stamps": 6048,
+        "expected": 6048,
+        "missing_stamps": 0,
+        "duplicate_rows": 0,
+        "backward_steps": 0,
+        "clock_offsets_min": [
+          0
+        ]
+      },
+      "gps": {
+        "lines": 1174,
+        "malformed": 0,
+        "rmc": 1008,
+        "rmc_active": 994,
+        "rmc_void": 14,
+        "gga": 166,
+        "checksum_failures": 4,
+        "valid_fixes": 990,
+        "rejected_for_quality_or_date": 0,
+        "fix_quality_counts": {
+          "1": 166
+        },
+        "satellites": {
+          "min": 5.0,
+          "median": 8.0,
+          "max": 11.0
+        },
+        "hdop": {
+          "min": 0.8,
+          "median": 1.5,
+          "max": 2.2
+        },
+        "clock_offsets_min": {
+          "0": 990
+        },
+        "median_lat": 39.89455,
+        "median_lon": -105.56485,
+        "median_alt_m": 2912.9
+      },
+      "solar_noon_deviation_min": -7.1,
+      "channels": {
+        "temp_c": {
+          "n": 6048,
+          "missing_samples": 0,
+          "coverage_pct": 100.0,
+          "min": -18.7,
+          "max": 14.1,
+          "mean": -3.625,
+          "std": 6.563,
+          "p01": -17.2,
+          "p99": 11.653,
+          "excluded_samples": 0,
+          "corrected_samples": 0,
+          "usable_pct": 100.0,
+          "flags": 0
+        },
+        "rh_pct": {
+          "n": 6048,
+          "missing_samples": 0,
+          "coverage_pct": 100.0,
+          "min": 10.0,
+          "max": 100.0,
+          "mean": 59.5,
+          "std": 22.337,
+          "p01": 13.0,
+          "p99": 94.0,
+          "excluded_samples": 0,
+          "corrected_samples": 0,
+          "usable_pct": 100.0,
+          "flags": 0
+        },
+        "pressure_hpa": {
+          "n": 6048,
+          "missing_samples": 0,
+          "coverage_pct": 100.0,
+          "min": 683.5,
+          "max": 730.1,
+          "mean": 709.429,
+          "std": 7.71,
+          "p01": 692.547,
+          "p99": 728.7,
+          "excluded_samples": 0,
+          "corrected_samples": 0,
+          "usable_pct": 100.0,
+          "flags": 1
+        },
+        "wind_kmh": {
+          "n": 6048,
+          "missing_samples": 0,
+          "coverage_pct": 100.0,
+          "min": 0.0,
+          "max": 60.4,
+          "mean": 14.508,
+          "std": 9.096,
+          "p01": 0.9,
+          "p99": 41.653,
+          "excluded_samples": 0,
+          "corrected_samples": 0,
+          "usable_pct": 100.0,
+          "flags": 0
+        },
+        "wind_dir_deg": {
+          "n": 6048,
+          "missing_samples": 0,
+          "coverage_pct": 100.0,
+          "min": 0.0,
+          "max": 359.0,
+          "mean": 271.571,
+          "std": 59.244,
+          "p01": 32.47,
+          "p99": 340.0,
+          "excluded_samples": 0,
+          "corrected_samples": 0,
+          "usable_pct": 100.0,
+          "flags": 0
+        },
+        "rain_mm": {
+          "n": 6048,
+          "missing_samples": 0,
+          "coverage_pct": 100.0,
+          "min": 0.0,
+          "max": 0.6,
+          "mean": 0.013,
+          "std": 0.056,
+          "p01": 0.0,
+          "p99": 0.2,
+          "excluded_samples": 0,
+          "corrected_samples": 0,
+          "usable_pct": 100.0,
+          "flags": 1
+        },
+        "ghi_wm2": {
+          "n": 6048,
+          "missing_samples": 0,
+          "coverage_pct": 100.0,
+          "min": 0.0,
+          "max": 1050.0,
+          "mean": 226.439,
+          "std": 297.199,
+          "p01": 0.0,
+          "p99": 929.0,
+          "excluded_samples": 0,
+          "corrected_samples": 0,
+          "usable_pct": 100.0,
+          "flags": 0
+        }
+      },
+      "flag_counts": {
+        "exclude": 0,
+        "correct": 0,
+        "keep": 2
+      },
+      "ongoing_at_end": [],
+      "priority_inputs": {
+        "ongoing": false,
+        "uncorrectable_ongoing": false,
+        "worsening": false,
+        "temp_lost_pct": 0.0,
+        "rain_lost_pct": 0.0,
+        "episodes": 0
+      }
+    },
+    "S02": {
+      "evidence_summary": [
+        {
+          "issue": "extreme but real",
+          "channel": "pressure_hpa",
+          "action": "keep",
+          "confidence": "high",
+          "start_utc": "2025-03-14 08:10",
+          "end_utc": "2025-03-14 14:10",
+          "summary": "pressure_hpa reaches 806.8 here, far outside this station's usual range, but 7 of 7 neighbours are also at an extreme of their own range within 3 h (weather, not a fault)."
+        },
+        {
+          "issue": "pressure level shifted",
+          "channel": "pressure_hpa",
+          "action": "correct",
+          "confidence": "high",
+          "start_utc": "2025-03-21 17:20",
+          "end_utc": "2025-04-11 23:50",
+          "summary": "relative to the other stations pressure steps by +6.63 hPa at 2025-03-21 17:20; after elevation reduction the trusted segment sits -0.5 hPa from the neighbours (their spread is 0.5) and this one +7.6; subtract 6.63 hPa from this segment; volunteer note 2025-03-21: 'Pressure reading looked 'a bit off' to the science teacher'."
+        },
+        {
+          "issue": "extreme but real",
+          "channel": "rain_mm",
+          "action": "keep",
+          "confidence": "high",
+          "start_utc": "2025-03-30 01:50",
+          "end_utc": "2025-03-30 07:50",
+          "summary": "6-hour rain total reaches 14.8 here, far outside this station's usual range, but 6 of 7 neighbours are also at an extreme of their own range within 3 h (weather, not a fault)."
+        }
+      ],
+      "bad_rows": [],
+      "name": "North Mesa School",
+      "sheet": {
+        "lat": 40.0352,
+        "lon": -105.2308,
+        "elevation_m": 1623.0
+      },
+      "rows": {
+        "raw": 6048,
+        "unique_stamps": 6048,
+        "expected": 6048,
+        "missing_stamps": 0,
+        "duplicate_rows": 0,
+        "backward_steps": 0,
+        "clock_offsets_min": [
+          0
+        ]
+      },
+      "gps": {
+        "lines": 1174,
+        "malformed": 0,
+        "rmc": 1008,
+        "rmc_active": 990,
+        "rmc_void": 18,
+        "gga": 166,
+        "checksum_failures": 30,
+        "valid_fixes": 961,
+        "rejected_for_quality_or_date": 0,
+        "fix_quality_counts": {
+          "1": 166
+        },
+        "satellites": {
+          "min": 5.0,
+          "median": 8.0,
+          "max": 11.0
+        },
+        "hdop": {
+          "min": 0.8,
+          "median": 1.5,
+          "max": 2.2
+        },
+        "clock_offsets_min": {
+          "0": 961
+        },
+        "median_lat": 40.03515,
+        "median_lon": -105.23076,
+        "median_alt_m": 1623.2
+      },
+      "solar_noon_deviation_min": -7.0,
+      "channels": {
+        "temp_c": {
+          "n": 6048,
+          "missing_samples": 0,
+          "coverage_pct": 100.0,
+          "min": -11.7,
+          "max": 27.6,
+          "mean": 5.825,
+          "std": 7.192,
+          "p01": -7.7,
+          "p99": 23.3,
+          "excluded_samples": 0,
+          "corrected_samples": 0,
+          "usable_pct": 100.0,
+          "flags": 0
+        },
+        "rh_pct": {
+          "n": 6048,
+          "missing_samples": 0,
+          "coverage_pct": 100.0,
+          "min": 4.0,
+          "max": 100.0,
+          "mean": 50.391,
+          "std": 24.704,
+          "p01": 9.0,
+          "p99": 98.0,
+          "excluded_samples": 0,
+          "corrected_samples": 0,
+          "usable_pct": 100.0,
+          "flags": 0
+        },
+        "pressure_hpa": {
+          "n": 6048,
+          "missing_samples": 0,
+          "coverage_pct": 100.0,
+          "min": 806.8,
+          "max": 857.6,
+          "mean": 835.151,
+          "std": 9.341,
+          "p01": 811.9,
+          "p99": 854.412,
+          "excluded_samples": 0,
+          "corrected_samples": 3064,
+          "usable_pct": 100.0,
+          "flags": 2
+        },
+        "wind_kmh": {
+          "n": 6048,
+          "missing_samples": 0,
+          "coverage_pct": 100.0,
+          "min": 0.0,
+          "max": 49.5,
+          "mean": 8.87,
+          "std": 6.21,
+          "p01": 0.6,
+          "p99": 30.1,
+          "excluded_samples": 0,
+          "corrected_samples": 0,
+          "usable_pct": 100.0,
+          "flags": 0
+        },
+        "wind_dir_deg": {
+          "n": 6048,
+          "missing_samples": 0,
+          "coverage_pct": 100.0,
+          "min": 0.0,
+          "max": 360.0,
+          "mean": 192.372,
+          "std": 96.915,
+          "p01": 5.47,
+          "p99": 355.0,
+          "excluded_samples": 0,
+          "corrected_samples": 0,
+          "usable_pct": 100.0,
+          "flags": 0
+        },
+        "rain_mm": {
+          "n": 6048,
+          "missing_samples": 0,
+          "coverage_pct": 100.0,
+          "min": 0.0,
+          "max": 0.6,
+          "mean": 0.012,
+          "std": 0.063,
+          "p01": 0.0,
+          "p99": 0.4,
+          "excluded_samples": 0,
+          "corrected_samples": 0,
+          "usable_pct": 100.0,
+          "flags": 1
+        },
+        "ghi_wm2": {
+          "n": 6048,
+          "missing_samples": 0,
+          "coverage_pct": 100.0,
+          "min": 0.0,
+          "max": 989.0,
+          "mean": 210.388,
+          "std": 276.384,
+          "p01": 0.0,
+          "p99": 873.59,
+          "excluded_samples": 0,
+          "corrected_samples": 0,
+          "usable_pct": 100.0,
+          "flags": 0
+        }
+      },
+      "flag_counts": {
+        "exclude": 0,
+        "correct": 1,
+        "keep": 2
+      },
+      "ongoing_at_end": [
+        {
+          "issue": "pressure level shifted",
+          "channel": "pressure_hpa",
+          "action": "correct"
+        }
+      ],
+      "priority_inputs": {
+        "ongoing": true,
+        "uncorrectable_ongoing": false,
+        "worsening": false,
+        "temp_lost_pct": 0.0,
+        "rain_lost_pct": 0.0,
+        "episodes": 1
+      }
+    },
+    "S03": {
+      "evidence_summary": [
+        {
+          "issue": "isolated spike",
+          "channel": "temp_c",
+          "action": "exclude",
+          "confidence": "high",
+          "start_utc": "2025-03-05 14:20",
+          "end_utc": "2025-03-05 14:20",
+          "summary": "-40 where the neighbouring samples are about -3.5 (a common sensor error code); the series is back to normal at the next sample; volunteer note 2025-03-06: 'Routine check'."
+        },
+        {
+          "issue": "isolated spike",
+          "channel": "temp_c",
+          "action": "exclude",
+          "confidence": "high",
+          "start_utc": "2025-03-12 03:40",
+          "end_utc": "2025-03-12 03:40",
+          "summary": "85 where the neighbouring samples are about 7.3 (a common sensor error code); the series is back to normal at the next sample."
+        },
+        {
+          "issue": "sensor stuck at one value",
+          "channel": "temp_c",
+          "action": "exclude",
+          "confidence": "high",
+          "start_utc": "2025-03-18 06:00",
+          "end_utc": "2025-03-21 14:00",
+          "summary": "temp_c reads exactly 6.5 for 481 samples (80 h) while the other stations moved by 22.1; a real value does not stay this constant."
+        },
+        {
+          "issue": "isolated spike",
+          "channel": "temp_c",
+          "action": "exclude",
+          "confidence": "high",
+          "start_utc": "2025-04-02 22:10",
+          "end_utc": "2025-04-02 22:10",
+          "summary": "-40 where the neighbouring samples are about 8.6 (a common sensor error code); the series is back to normal at the next sample."
+        },
+        {
+          "issue": "isolated spike",
+          "channel": "temp_c",
+          "action": "exclude",
+          "confidence": "high",
+          "start_utc": "2025-04-08 09:50",
+          "end_utc": "2025-04-08 09:50",
+          "summary": "85 where the neighbouring samples are about 0.7 (a common sensor error code); the series is back to normal at the next sample; volunteer note 2025-04-09: 'Routine check'."
+        }
+      ],
+      "bad_rows": [],
+      "name": "Valley Library",
+      "sheet": {
+        "lat": 40.1757,
+        "lon": -105.1472,
+        "elevation_m": 1523.0
+      },
+      "rows": {
+        "raw": 6048,
+        "unique_stamps": 6048,
+        "expected": 6048,
+        "missing_stamps": 0,
+        "duplicate_rows": 0,
+        "backward_steps": 0,
+        "clock_offsets_min": [
+          0
+        ]
+      },
+      "gps": {
+        "lines": 1174,
+        "malformed": 0,
+        "rmc": 1008,
+        "rmc_active": 995,
+        "rmc_void": 13,
+        "gga": 166,
+        "checksum_failures": 3,
+        "valid_fixes": 992,
+        "rejected_for_quality_or_date": 0,
+        "fix_quality_counts": {
+          "1": 166
+        },
+        "satellites": {
+          "min": 5.0,
+          "median": 8.0,
+          "max": 11.0
+        },
+        "hdop": {
+          "min": 0.8,
+          "median": 1.5,
+          "max": 2.2
+        },
+        "clock_offsets_min": {
+          "0": 992
+        },
+        "median_lat": 40.17575,
+        "median_lon": -105.14725,
+        "median_alt_m": 1522.7
+      },
+      "solar_noon_deviation_min": -6.9,
+      "channels": {
+        "temp_c": {
+          "n": 6048,
+          "missing_samples": 0,
+          "coverage_pct": 100.0,
+          "min": -40.0,
+          "max": 85.0,
+          "mean": 6.25,
+          "std": 7.0,
+          "p01": -5.0,
+          "p99": 23.5,
+          "excluded_samples": 485,
+          "corrected_samples": 0,
+          "usable_pct": 91.98,
+          "flags": 5
+        },
+        "rh_pct": {
+          "n": 6048,
+          "missing_samples": 0,
+          "coverage_pct": 100.0,
+          "min": 7.0,
+          "max": 100.0,
+          "mean": 52.764,
+          "std": 24.319,
+          "p01": 10.0,
+          "p99": 96.53,
+          "excluded_samples": 0,
+          "corrected_samples": 0,
+          "usable_pct": 100.0,
+          "flags": 0
+        },
+        "pressure_hpa": {
+          "n": 6048,
+          "missing_samples": 0,
+          "coverage_pct": 100.0,
+          "min": 815.4,
+          "max": 860.6,
+          "mean": 841.832,
+          "std": 7.729,
+          "p01": 822.1,
+          "p99": 857.8,
+          "excluded_samples": 0,
+          "corrected_samples": 0,
+          "usable_pct": 100.0,
+          "flags": 0
+        },
+        "wind_kmh": {
+          "n": 6048,
+          "missing_samples": 0,
+          "coverage_pct": 100.0,
+          "min": 0.0,
+          "max": 53.9,
+          "mean": 8.766,
+          "std": 6.575,
+          "p01": 0.9,
+          "p99": 32.553,
+          "excluded_samples": 0,
+          "corrected_samples": 0,
+          "usable_pct": 100.0,
+          "flags": 0
+        },
+        "wind_dir_deg": {
+          "n": 6048,
+          "missing_samples": 0,
+          "coverage_pct": 100.0,
+          "min": 0.0,
+          "max": 360.0,
+          "mean": 212.355,
+          "std": 96.562,
+          "p01": 6.0,
+          "p99": 354.0,
+          "excluded_samples": 0,
+          "corrected_samples": 0,
+          "usable_pct": 100.0,
+          "flags": 0
+        },
+        "rain_mm": {
+          "n": 6048,
+          "missing_samples": 0,
+          "coverage_pct": 100.0,
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.009,
+          "std": 0.061,
+          "p01": 0.0,
+          "p99": 0.2,
+          "excluded_samples": 0,
+          "corrected_samples": 0,
+          "usable_pct": 100.0,
+          "flags": 0
+        },
+        "ghi_wm2": {
+          "n": 6048,
+          "missing_samples": 0,
+          "coverage_pct": 100.0,
+          "min": 0.0,
+          "max": 981.0,
+          "mean": 206.384,
+          "std": 271.094,
+          "p01": 0.0,
+          "p99": 849.53,
+          "excluded_samples": 0,
+          "corrected_samples": 0,
+          "usable_pct": 100.0,
+          "flags": 0
+        }
+      },
+      "flag_counts": {
+        "exclude": 5,
+        "correct": 0,
+        "keep": 0
+      },
+      "ongoing_at_end": [],
+      "priority_inputs": {
+        "ongoing": false,
+        "uncorrectable_ongoing": false,
+        "worsening": false,
+        "temp_lost_pct": 8.02,
+        "rain_lost_pct": 0.0,
+        "episodes": 5
+      }
+    },
+    "S04": {
+      "evidence_summary": [
+        {
+          "issue": "possible early stage of warm bias",
+          "channel": "temp_c",
+          "action": "keep",
+          "confidence": "low",
+          "start_utc": "2025-03-07 00:00",
+          "end_utc": "2025-03-16 23:50",
+          "summary": "a ramp fit places the start of the sun-linked drift as early as 2025-03-07, but the error before 2025-03-17 is not distinguishable from day-to-day scatter, so the data are kept."
+        },
+        {
+          "issue": "daytime warm bias (sun-linked)",
+          "channel": "temp_c",
+          "action": "exclude",
+          "confidence": "medium",
+          "start_utc": "2025-03-17 00:00",
+          "end_utc": "2025-04-11 23:50",
+          "summary": "error per 1000 W/m2 of sunshine against the other stations climbs from about 0.2 to 5.7 C by the last day (trend 0.16 C/day vs at most 0.12 elsewhere), so daytime temperatures read too warm; the 5-day median stays above the early level from 2025-03-17, but the true onset is uncertain (a ramp fit suggests 2025-03-07); volunteer note 2025-03-15: 'Garden committee repainted the fence and the post the shield is on'."
+        },
+        {
+          "issue": "rain gauge blocked, then dumped",
+          "channel": "rain_mm",
+          "action": "exclude",
+          "confidence": "high",
+          "start_utc": "2025-03-29 03:00",
+          "end_utc": "2025-04-02 16:30",
+          "summary": "reads 0.0 mm from 2025-03-29 03:00 while 3+ neighbours record rain (median 31 mm over the stretch), then 33.4 mm arrives in 3 samples (neighbour maximum is 1.2 mm per sample); timing is lost but the window total is roughly right; the blockage may have started as early as 2025-03-23 05:50; volunteer note 2025-04-02: 'Rain gauge funnel was full of leaves and a bit of a bird nest'."
+        }
+      ],
+      "bad_rows": [],
+      "name": "Foothills Community Garden",
+      "sheet": {
+        "lat": 39.754,
+        "lon": -105.146,
+        "elevation_m": 1763.0
+      },
+      "rows": {
+        "raw": 6048,
+        "unique_stamps": 6048,
+        "expected": 6048,
+        "missing_stamps": 0,
+        "duplicate_rows": 0,
+        "backward_steps": 0,
+        "clock_offsets_min": [
+          0
+        ]
+      },
+      "gps": {
+        "lines": 1172,
+        "malformed": 0,
+        "rmc": 1008,
+        "rmc_active": 982,
+        "rmc_void": 26,
+        "gga": 164,
+        "checksum_failures": 4,
+        "valid_fixes": 979,
+        "rejected_for_quality_or_date": 0,
+        "fix_quality_counts": {
+          "1": 164
+        },
+        "satellites": {
+          "min": 5.0,
+          "median": 7.0,
+          "max": 11.0
+        },
+        "hdop": {
+          "min": 0.8,
+          "median": 1.5,
+          "max": 2.2
+        },
+        "clock_offsets_min": {
+          "0": 979
+        },
+        "median_lat": 39.75395,
+        "median_lon": -105.14604,
+        "median_alt_m": 1763.5
+      },
+      "solar_noon_deviation_min": -5.9,
+      "channels": {
+        "temp_c": {
+          "n": 6048,
+          "missing_samples": 0,
+          "coverage_pct": 100.0,
+          "min": -7.4,
+          "max": 31.0,
+          "mean": 6.496,
+          "std": 7.509,
+          "p01": -5.6,
+          "p99": 24.4,
+          "excluded_samples": 3744,
+          "corrected_samples": 0,
+          "usable_pct": 38.1,
+          "flags": 2
+        },
+        "rh_pct": {
+          "n": 6048,
+          "missing_samples": 0,
+          "coverage_pct": 100.0,
+          "min": 3.0,
+          "max": 100.0,
+          "mean": 45.891,
+          "std": 23.325,
+          "p01": 7.0,
+          "p99": 97.0,
+          "excluded_samples": 0,
+          "corrected_samples": 0,
+          "usable_pct": 100.0,
+          "flags": 0
+        },
+        "pressure_hpa": {
+          "n": 6048,
+          "missing_samples": 0,
+          "coverage_pct": 100.0,
+          "min": 794.1,
+          "max": 837.4,
+          "mean": 818.322,
+          "std": 7.65,
+          "p01": 798.6,
+          "p99": 834.759,
+          "excluded_samples": 0,
+          "corrected_samples": 0,
+          "usable_pct": 100.0,
+          "flags": 0
+        },
+        "wind_kmh": {
+          "n": 6048,
+          "missing_samples": 0,
+          "coverage_pct": 100.0,
+          "min": 0.0,
+          "max": 41.7,
+          "mean": 9.607,
+          "std": 5.827,
+          "p01": 0.8,
+          "p99": 28.7,
+          "excluded_samples": 0,
+          "corrected_samples": 0,
+          "usable_pct": 100.0,
+          "flags": 0
+        },
+        "wind_dir_deg": {
+          "n": 6048,
+          "missing_samples": 0,
+          "coverage_pct": 100.0,
+          "min": 0.0,
+          "max": 360.0,
+          "mean": 206.762,
+          "std": 101.738,
+          "p01": 5.0,
+          "p99": 355.0,
+          "excluded_samples": 0,
+          "corrected_samples": 0,
+          "usable_pct": 100.0,
+          "flags": 0
+        },
+        "rain_mm": {
+          "n": 6048,
+          "missing_samples": 0,
+          "coverage_pct": 100.0,
+          "min": 0.0,
+          "max": 11.2,
+          "mean": 0.01,
+          "std": 0.251,
+          "p01": 0.0,
+          "p99": 0.2,
+          "excluded_samples": 658,
+          "corrected_samples": 0,
+          "usable_pct": 89.12,
+          "flags": 1
+        },
+        "ghi_wm2": {
+          "n": 6048,
+          "missing_samples": 0,
+          "coverage_pct": 100.0,
+          "min": 0.0,
+          "max": 1036.0,
+          "mean": 215.96,
+          "std": 281.047,
+          "p01": 0.0,
+          "p99": 866.53,
+          "excluded_samples": 0,
+          "corrected_samples": 0,
+          "usable_pct": 100.0,
+          "flags": 0
+        }
+      },
+      "flag_counts": {
+        "exclude": 2,
+        "correct": 0,
+        "keep": 1
+      },
+      "ongoing_at_end": [
+        {
+          "issue": "daytime warm bias (sun-linked)",
+          "channel": "temp_c",
+          "action": "exclude"
+        }
+      ],
+      "priority_inputs": {
+        "ongoing": true,
+        "uncorrectable_ongoing": true,
+        "worsening": true,
+        "temp_lost_pct": 61.9,
+        "rain_lost_pct": 10.88,
+        "episodes": 2
+      }
+    },
+    "S05": {
+      "evidence_summary": [
+        {
+          "issue": "install-sheet position disagrees with GPS",
+          "channel": "metadata",
+          "action": "correct",
+          "confidence": "high",
+          "start_utc": "2025-03-01 00:00",
+          "end_utc": "2025-04-11 23:00",
+          "summary": "stations.csv says 39.5700,-104.8957 but 982 valid GPS fixes (spread 3 m) say 39.7540,-104.8957, 20.5 km away; use the GPS position; GPS altitude 1644 m vs sheet 1644 m, so the receiver is at the right station."
+        },
+        {
+          "issue": "humidity pinned at saturation",
+          "channel": "rh_pct",
+          "action": "exclude",
+          "confidence": "high",
+          "start_utc": "2025-03-07 12:00",
+          "end_utc": "2025-03-11 00:00",
+          "summary": "RH stays at 99-105% for 505 samples (84 h) with 451 reading(s) above 100% while the other stations are saturated only 2% of the time and correlate -0.62 with this one."
+        },
+        {
+          "issue": "extreme but real",
+          "channel": "wind_kmh",
+          "action": "keep",
+          "confidence": "high",
+          "start_utc": "2025-03-19 12:30",
+          "end_utc": "2025-03-19 18:30",
+          "summary": "wind_kmh reaches 41.3 here, far outside this station's usual range, but 6 of 7 neighbours are also at an extreme of their own range within 3 h (weather, not a fault)."
+        }
+      ],
+      "bad_rows": [],
+      "name": "Eastside Rec Centre",
+      "sheet": {
+        "lat": 39.57,
+        "lon": -104.8957,
+        "elevation_m": 1644.0
+      },
+      "rows": {
+        "raw": 6048,
+        "unique_stamps": 6048,
+        "expected": 6048,
+        "missing_stamps": 0,
+        "duplicate_rows": 0,
+        "backward_steps": 0,
+        "clock_offsets_min": [
+          0
+        ]
+      },
+      "gps": {
+        "lines": 1172,
+        "malformed": 0,
+        "rmc": 1008,
+        "rmc_active": 983,
+        "rmc_void": 25,
+        "gga": 164,
+        "checksum_failures": 1,
+        "valid_fixes": 982,
+        "rejected_for_quality_or_date": 0,
+        "fix_quality_counts": {
+          "1": 164
+        },
+        "satellites": {
+          "min": 5.0,
+          "median": 8.0,
+          "max": 11.0
+        },
+        "hdop": {
+          "min": 0.8,
+          "median": 1.6,
+          "max": 2.2
+        },
+        "clock_offsets_min": {
+          "0": 982
+        },
+        "median_lat": 39.75395,
+        "median_lon": -104.89569,
+        "median_alt_m": 1644.1
+      },
+      "solar_noon_deviation_min": -7.2,
+      "channels": {
+        "temp_c": {
+          "n": 6048,
+          "missing_samples": 0,
+          "coverage_pct": 100.0,
+          "min": -5.3,
+          "max": 27.1,
+          "mean": 7.591,
+          "std": 7.093,
+          "p01": -3.9,
+          "p99": 24.0,
+          "excluded_samples": 0,
+          "corrected_samples": 0,
+          "usable_pct": 100.0,
+          "flags": 0
+        },
+        "rh_pct": {
+          "n": 6048,
+          "missing_samples": 0,
+          "coverage_pct": 100.0,
+          "min": 2.0,
+          "max": 105.0,
+          "mean": 47.278,
+          "std": 28.817,
+          "p01": 6.0,
+          "p99": 104.0,
+          "excluded_samples": 505,
+          "corrected_samples": 0,
+          "usable_pct": 91.65,
+          "flags": 1
+        },
+        "pressure_hpa": {
+          "n": 6048,
+          "missing_samples": 0,
+          "coverage_pct": 100.0,
+          "min": 807.7,
+          "max": 849.2,
+          "mean": 830.875,
+          "std": 7.543,
+          "p01": 811.7,
+          "p99": 846.553,
+          "excluded_samples": 0,
+          "corrected_samples": 0,
+          "usable_pct": 100.0,
+          "flags": 0
+        },
+        "wind_kmh": {
+          "n": 6048,
+          "missing_samples": 0,
+          "coverage_pct": 100.0,
+          "min": 0.2,
+          "max": 41.3,
+          "mean": 8.976,
+          "std": 5.998,
+          "p01": 0.7,
+          "p99": 28.453,
+          "excluded_samples": 0,
+          "corrected_samples": 0,
+          "usable_pct": 100.0,
+          "flags": 1
+        },
+        "wind_dir_deg": {
+          "n": 6048,
+          "missing_samples": 0,
+          "coverage_pct": 100.0,
+          "min": 0.0,
+          "max": 360.0,
+          "mean": 184.309,
+          "std": 96.691,
+          "p01": 4.0,
+          "p99": 357.0,
+          "excluded_samples": 0,
+          "corrected_samples": 0,
+          "usable_pct": 100.0,
+          "flags": 0
+        },
+        "rain_mm": {
+          "n": 6048,
+          "missing_samples": 0,
+          "coverage_pct": 100.0,
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.009,
+          "std": 0.062,
+          "p01": 0.0,
+          "p99": 0.4,
+          "excluded_samples": 0,
+          "corrected_samples": 0,
+          "usable_pct": 100.0,
+          "flags": 0
+        },
+        "ghi_wm2": {
+          "n": 6048,
+          "missing_samples": 0,
+          "coverage_pct": 100.0,
+          "min": 0.0,
+          "max": 987.0,
+          "mean": 212.121,
+          "std": 276.35,
+          "p01": 0.0,
+          "p99": 863.53,
+          "excluded_samples": 0,
+          "corrected_samples": 0,
+          "usable_pct": 100.0,
+          "flags": 0
+        }
+      },
+      "flag_counts": {
+        "exclude": 1,
+        "correct": 1,
+        "keep": 1
+      },
+      "ongoing_at_end": [],
+      "priority_inputs": {
+        "ongoing": false,
+        "uncorrectable_ongoing": false,
+        "worsening": false,
+        "temp_lost_pct": 0.0,
+        "rain_lost_pct": 0.0,
+        "episodes": 1
+      }
+    },
+    "S06": {
+      "evidence_summary": [
+        {
+          "issue": "extreme but real",
+          "channel": "wind_kmh",
+          "action": "keep",
+          "confidence": "high",
+          "start_utc": "2025-03-18 23:10",
+          "end_utc": "2025-03-19 05:10",
+          "summary": "wind_kmh reaches 61.3 here, far outside this station's usual range, but 7 of 7 neighbours are also at an extreme of their own range within 3 h (weather, not a fault)."
+        },
+        {
+          "issue": "logger clock wrong",
+          "channel": "all",
+          "action": "correct",
+          "confidence": "high",
+          "start_utc": "2025-03-24 16:10",
+          "end_utc": "2025-04-11 23:50",
+          "summary": "GPS RMC time says the logger clock is 6.00 h behind UTC on 435 valid fixes (logger stamps 2025-03-24 10:10 to 2025-04-11 17:50); add 6.00 h to timestamp_utc; times here are corrected UTC; volunteer note 2025-03-24: 'Battery was flat after the cloudy week'."
+        }
+      ],
+      "bad_rows": [],
+      "name": "South Hills Fire Station",
+      "sheet": {
+        "lat": 39.4025,
+        "lon": -104.9171,
+        "elevation_m": 1891.0
+      },
+      "rows": {
+        "raw": 6048,
+        "unique_stamps": 6048,
+        "expected": 6048,
+        "missing_stamps": 0,
+        "duplicate_rows": 0,
+        "backward_steps": 1,
+        "clock_offsets_min": [
+          -360,
+          0
+        ]
+      },
+      "gps": {
+        "lines": 1176,
+        "malformed": 0,
+        "rmc": 1008,
+        "rmc_active": 990,
+        "rmc_void": 18,
+        "gga": 168,
+        "checksum_failures": 3,
+        "valid_fixes": 987,
+        "rejected_for_quality_or_date": 0,
+        "fix_quality_counts": {
+          "1": 168
+        },
+        "satellites": {
+          "min": 5.0,
+          "median": 8.0,
+          "max": 11.0
+        },
+        "hdop": {
+          "min": 0.8,
+          "median": 1.5,
+          "max": 2.2
+        },
+        "clock_offsets_min": {
+          "-360": 435,
+          "0": 552
+        },
+        "median_lat": 39.40246,
+        "median_lon": -104.91713,
+        "median_alt_m": 1891.0
+      },
+      "solar_noon_deviation_min": -9.6,
+      "channels": {
+        "temp_c": {
+          "n": 6048,
+          "missing_samples": 0,
+          "coverage_pct": 100.0,
+          "min": -9.7,
+          "max": 25.3,
+          "mean": 4.873,
+          "std": 7.584,
+          "p01": -8.2,
+          "p99": 22.153,
+          "excluded_samples": 0,
+          "corrected_samples": 2639,
+          "usable_pct": 100.0,
+          "flags": 0
+        },
+        "rh_pct": {
+          "n": 6048,
+          "missing_samples": 0,
+          "coverage_pct": 100.0,
+          "min": 3.0,
+          "max": 100.0,
+          "mean": 49.306,
+          "std": 25.844,
+          "p01": 7.0,
+          "p99": 99.0,
+          "excluded_samples": 0,
+          "corrected_samples": 2639,
+          "usable_pct": 100.0,
+          "flags": 0
+        },
+        "pressure_hpa": {
+          "n": 6048,
+          "missing_samples": 0,
+          "coverage_pct": 100.0,
+          "min": 780.9,
+          "max": 825.2,
+          "mean": 805.4,
+          "std": 7.601,
+          "p01": 786.647,
+          "p99": 822.153,
+          "excluded_samples": 0,
+          "corrected_samples": 2639,
+          "usable_pct": 100.0,
+          "flags": 0
+        },
+        "wind_kmh": {
+          "n": 6048,
+          "missing_samples": 0,
+          "coverage_pct": 100.0,
+          "min": 0.0,
+          "max": 61.3,
+          "mean": 11.027,
+          "std": 7.207,
+          "p01": 0.8,
+          "p99": 34.706,
+          "excluded_samples": 0,
+          "corrected_samples": 2639,
+          "usable_pct": 100.0,
+          "flags": 1
+        },
+        "wind_dir_deg": {
+          "n": 6048,
+          "missing_samples": 0,
+          "coverage_pct": 100.0,
+          "min": 0.0,
+          "max": 360.0,
+          "mean": 199.879,
+          "std": 91.586,
+          "p01": 3.0,
+          "p99": 356.0,
+          "excluded_samples": 0,
+          "corrected_samples": 2639,
+          "usable_pct": 100.0,
+          "flags": 0
+        },
+        "rain_mm": {
+          "n": 6048,
+          "missing_samples": 0,
+          "coverage_pct": 100.0,
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.01,
+          "std": 0.059,
+          "p01": 0.0,
+          "p99": 0.2,
+          "excluded_samples": 0,
+          "corrected_samples": 2639,
+          "usable_pct": 100.0,
+          "flags": 0
+        },
+        "ghi_wm2": {
+          "n": 6048,
+          "missing_samples": 0,
+          "coverage_pct": 100.0,
+          "min": 0.0,
+          "max": 1048.0,
+          "mean": 222.833,
+          "std": 287.585,
+          "p01": 0.0,
+          "p99": 882.53,
+          "excluded_samples": 0,
+          "corrected_samples": 2639,
+          "usable_pct": 100.0,
+          "flags": 0
+        }
+      },
+      "flag_counts": {
+        "exclude": 0,
+        "correct": 1,
+        "keep": 1
+      },
+      "ongoing_at_end": [
+        {
+          "issue": "logger clock wrong",
+          "channel": "all",
+          "action": "correct"
+        }
+      ],
+      "priority_inputs": {
+        "ongoing": true,
+        "uncorrectable_ongoing": false,
+        "worsening": false,
+        "temp_lost_pct": 0.0,
+        "rain_lost_pct": 0.0,
+        "episodes": 1
+      }
+    },
+    "S07": {
+      "evidence_summary": [
+        {
+          "issue": "wind speed scale changed",
+          "channel": "wind_kmh",
+          "action": "correct",
+          "confidence": "high",
+          "start_utc": "2025-03-26 15:40",
+          "end_utc": "2025-04-11 23:50",
+          "summary": "wind averages 0.28x the network median here vs 1.04x in the trusted segment (factor 3.67, within 2% of the m/s logged as km/h factor 3.6); correlation with the network is 0.58 before and 0.58 after, so the shape is unchanged; multiply by 3.6; volunteer note 2025-03-26: 'Old anemometer cups cracked'."
+        }
+      ],
+      "bad_rows": [],
+      "name": "Riverbend Farm",
+      "sheet": {
+        "lat": 40.5975,
+        "lon": -105.0212,
+        "elevation_m": 1525.0
+      },
+      "rows": {
+        "raw": 6048,
+        "unique_stamps": 6048,
+        "expected": 6048,
+        "missing_stamps": 0,
+        "duplicate_rows": 0,
+        "backward_steps": 0,
+        "clock_offsets_min": [
+          0
+        ]
+      },
+      "gps": {
+        "lines": 1172,
+        "malformed": 0,
+        "rmc": 1008,
+        "rmc_active": 984,
+        "rmc_void": 24,
+        "gga": 164,
+        "checksum_failures": 2,
+        "valid_fixes": 982,
+        "rejected_for_quality_or_date": 0,
+        "fix_quality_counts": {
+          "1": 164
+        },
+        "satellites": {
+          "min": 5.0,
+          "median": 8.0,
+          "max": 11.0
+        },
+        "hdop": {
+          "min": 0.8,
+          "median": 1.5,
+          "max": 2.2
+        },
+        "clock_offsets_min": {
+          "0": 982
+        },
+        "median_lat": 40.59754,
+        "median_lon": -105.02121,
+        "median_alt_m": 1525.3
+      },
+      "solar_noon_deviation_min": -8.9,
+      "channels": {
+        "temp_c": {
+          "n": 6048,
+          "missing_samples": 0,
+          "coverage_pct": 100.0,
+          "min": -6.0,
+          "max": 26.7,
+          "mean": 6.579,
+          "std": 6.912,
+          "p01": -4.5,
+          "p99": 23.4,
+          "excluded_samples": 0,
+          "corrected_samples": 0,
+          "usable_pct": 100.0,
+          "flags": 0
+        },
+        "rh_pct": {
+          "n": 6048,
+          "missing_samples": 0,
+          "coverage_pct": 100.0,
+          "min": 5.0,
+          "max": 100.0,
+          "mean": 46.725,
+          "std": 23.473,
+          "p01": 9.0,
+          "p99": 95.0,
+          "excluded_samples": 0,
+          "corrected_samples": 0,
+          "usable_pct": 100.0,
+          "flags": 0
+        },
+        "pressure_hpa": {
+          "n": 6048,
+          "missing_samples": 0,
+          "coverage_pct": 100.0,
+          "min": 818.8,
+          "max": 860.9,
+          "mean": 842.175,
+          "std": 7.656,
+          "p01": 822.7,
+          "p99": 858.0,
+          "excluded_samples": 0,
+          "corrected_samples": 0,
+          "usable_pct": 100.0,
+          "flags": 0
+        },
+        "wind_kmh": {
+          "n": 6048,
+          "missing_samples": 0,
+          "coverage_pct": 100.0,
+          "min": 0.0,
+          "max": 46.1,
+          "mean": 7.494,
+          "std": 7.471,
+          "p01": 0.3,
+          "p99": 32.8,
+          "excluded_samples": 0,
+          "corrected_samples": 2354,
+          "usable_pct": 100.0,
+          "flags": 1
+        },
+        "wind_dir_deg": {
+          "n": 6048,
+          "missing_samples": 0,
+          "coverage_pct": 100.0,
+          "min": 0.0,
+          "max": 360.0,
+          "mean": 225.514,
+          "std": 113.418,
+          "p01": 2.47,
+          "p99": 358.0,
+          "excluded_samples": 0,
+          "corrected_samples": 0,
+          "usable_pct": 100.0,
+          "flags": 0
+        },
+        "rain_mm": {
+          "n": 6048,
+          "missing_samples": 0,
+          "coverage_pct": 100.0,
+          "min": 0.0,
+          "max": 1.2,
+          "mean": 0.008,
+          "std": 0.056,
+          "p01": 0.0,
+          "p99": 0.2,
+          "excluded_samples": 0,
+          "corrected_samples": 0,
+          "usable_pct": 100.0,
+          "flags": 0
+        },
+        "ghi_wm2": {
+          "n": 6048,
+          "missing_samples": 0,
+          "coverage_pct": 100.0,
+          "min": 0.0,
+          "max": 969.0,
+          "mean": 205.984,
+          "std": 270.82,
+          "p01": 0.0,
+          "p99": 849.0,
+          "excluded_samples": 0,
+          "corrected_samples": 0,
+          "usable_pct": 100.0,
+          "flags": 0
+        }
+      },
+      "flag_counts": {
+        "exclude": 0,
+        "correct": 1,
+        "keep": 0
+      },
+      "ongoing_at_end": [
+        {
+          "issue": "wind speed scale changed",
+          "channel": "wind_kmh",
+          "action": "correct"
+        }
+      ],
+      "priority_inputs": {
+        "ongoing": true,
+        "uncorrectable_ongoing": false,
+        "worsening": false,
+        "temp_lost_pct": 0.0,
+        "rain_lost_pct": 0.0,
+        "episodes": 1
+      }
+    },
+    "S08": {
+      "evidence_summary": [
+        {
+          "issue": "gap in records",
+          "channel": "all",
+          "action": "exclude",
+          "confidence": "high",
+          "start_utc": "2025-03-16 14:00",
+          "end_utc": "2025-03-18 01:30",
+          "summary": "no records for 35.7 h (214 samples) between 2025-03-16 13:50 and 2025-03-18 01:40; leave empty, do not interpolate; volunteer note 2025-03-17: 'Data stopped showing up on the website since yesterday morning'."
+        },
+        {
+          "issue": "repeated rows",
+          "channel": "all",
+          "action": "correct",
+          "confidence": "high",
+          "start_utc": "2025-04-05 00:00",
+          "end_utc": "2025-04-05 23:50",
+          "summary": "144 row(s) at file rows 5836-5979 are exact repeats of rows already logged; remove only the repeated rows and keep the first copy, whose values remain usable; volunteer note 2025-04-05: 'Website showed the same day twice'."
+        }
+      ],
+      "bad_rows": [],
+      "name": "Plains Grange Hall",
+      "sheet": {
+        "lat": 40.3866,
+        "lon": -104.7042,
+        "elevation_m": 1437.0
+      },
+      "rows": {
+        "raw": 5978,
+        "unique_stamps": 5834,
+        "expected": 6048,
+        "missing_stamps": 214,
+        "duplicate_rows": 144,
+        "backward_steps": 1,
+        "clock_offsets_min": [
+          0
+        ]
+      },
+      "gps": {
+        "lines": 1132,
+        "malformed": 0,
+        "rmc": 972,
+        "rmc_active": 950,
+        "rmc_void": 22,
+        "gga": 160,
+        "checksum_failures": 8,
+        "valid_fixes": 944,
+        "rejected_for_quality_or_date": 0,
+        "fix_quality_counts": {
+          "1": 160
+        },
+        "satellites": {
+          "min": 5.0,
+          "median": 8.0,
+          "max": 11.0
+        },
+        "hdop": {
+          "min": 0.8,
+          "median": 1.5,
+          "max": 2.2
+        },
+        "clock_offsets_min": {
+          "0": 944
+        },
+        "median_lat": 40.38664,
+        "median_lon": -104.70424,
+        "median_alt_m": 1437.4
+      },
+      "solar_noon_deviation_min": -6.6,
+      "channels": {
+        "temp_c": {
+          "n": 5834,
+          "missing_samples": 214,
+          "coverage_pct": 96.46,
+          "min": -7.5,
+          "max": 26.6,
+          "mean": 7.356,
+          "std": 6.97,
+          "p01": -4.9,
+          "p99": 25.3,
+          "excluded_samples": 214,
+          "corrected_samples": 0,
+          "usable_pct": 96.46,
+          "flags": 0
+        },
+        "rh_pct": {
+          "n": 5834,
+          "missing_samples": 214,
+          "coverage_pct": 96.46,
+          "min": 6.0,
+          "max": 100.0,
+          "mean": 47.438,
+          "std": 23.64,
+          "p01": 9.0,
+          "p99": 97.0,
+          "excluded_samples": 214,
+          "corrected_samples": 0,
+          "usable_pct": 96.46,
+          "flags": 0
+        },
+        "pressure_hpa": {
+          "n": 5834,
+          "missing_samples": 214,
+          "coverage_pct": 96.46,
+          "min": 827.4,
+          "max": 869.8,
+          "mean": 851.503,
+          "std": 7.713,
+          "p01": 831.933,
+          "p99": 867.5,
+          "excluded_samples": 214,
+          "corrected_samples": 0,
+          "usable_pct": 96.46,
+          "flags": 0
+        },
+        "wind_kmh": {
+          "n": 5834,
+          "missing_samples": 214,
+          "coverage_pct": 96.46,
+          "min": 0.0,
+          "max": 53.8,
+          "mean": 9.895,
+          "std": 7.461,
+          "p01": 0.9,
+          "p99": 36.367,
+          "excluded_samples": 214,
+          "corrected_samples": 0,
+          "usable_pct": 96.46,
+          "flags": 0
+        },
+        "wind_dir_deg": {
+          "n": 5834,
+          "missing_samples": 214,
+          "coverage_pct": 96.46,
+          "min": 0.0,
+          "max": 360.0,
+          "mean": 208.994,
+          "std": 103.975,
+          "p01": 3.0,
+          "p99": 358.0,
+          "excluded_samples": 214,
+          "corrected_samples": 0,
+          "usable_pct": 96.46,
+          "flags": 0
+        },
+        "rain_mm": {
+          "n": 5834,
+          "missing_samples": 214,
+          "coverage_pct": 96.46,
+          "min": 0.0,
+          "max": 0.6,
+          "mean": 0.009,
+          "std": 0.049,
+          "p01": 0.0,
+          "p99": 0.2,
+          "excluded_samples": 214,
+          "corrected_samples": 0,
+          "usable_pct": 96.46,
+          "flags": 0
+        },
+        "ghi_wm2": {
+          "n": 5834,
+          "missing_samples": 214,
+          "coverage_pct": 96.46,
+          "min": 0.0,
+          "max": 1028.0,
+          "mean": 205.756,
+          "std": 272.455,
+          "p01": 0.0,
+          "p99": 846.67,
+          "excluded_samples": 214,
+          "corrected_samples": 0,
+          "usable_pct": 96.46,
+          "flags": 0
+        }
+      },
+      "flag_counts": {
+        "exclude": 1,
+        "correct": 1,
+        "keep": 0
+      },
+      "ongoing_at_end": [],
+      "priority_inputs": {
+        "ongoing": false,
+        "uncorrectable_ongoing": false,
+        "worsening": false,
+        "temp_lost_pct": 3.54,
+        "rain_lost_pct": 3.54,
+        "episodes": 2
+      }
+    }
+  },
+  "flags": [
+    {
+      "station_id": "S01",
+      "channel": "pressure_hpa",
+      "start_utc": "2025-03-14 08:30",
+      "end_utc": "2025-03-14 14:30",
+      "issue": "extreme but real",
+      "action": "keep",
+      "note": "pressure_hpa reaches 683.5 here, far outside this station's usual range, but 7 of 7 neighbours are also at an extreme of their own range within 3 h (weather, not a fault).",
+      "kind": "extreme",
+      "confidence": "high",
+      "window_samples": 37,
+      "alternative": "a fault that happens to coincide with weather (unlikely when most neighbours agree)",
+      "correction": null,
+      "evidence": {
+        "z": -3.18,
+        "neighbours_confirming": 7,
+        "neighbours": 7
+      }
+    },
+    {
+      "station_id": "S01",
+      "channel": "rain_mm",
+      "start_utc": "2025-03-29 06:40",
+      "end_utc": "2025-03-29 12:40",
+      "issue": "extreme but real",
+      "action": "keep",
+      "note": "6-hour rain total reaches 14.4 here, far outside this station's usual range, but 6 of 7 neighbours are also at an extreme of their own range within 3 h (weather, not a fault).",
+      "kind": "extreme",
+      "confidence": "high",
+      "window_samples": 37,
+      "alternative": "a fault that happens to coincide with weather (unlikely when most neighbours agree)",
+      "correction": null,
+      "evidence": {
+        "z": 10.87,
+        "neighbours_confirming": 6,
+        "neighbours": 7
+      }
+    },
+    {
+      "station_id": "S02",
+      "channel": "pressure_hpa",
+      "start_utc": "2025-03-14 08:10",
+      "end_utc": "2025-03-14 14:10",
+      "issue": "extreme but real",
+      "action": "keep",
+      "note": "pressure_hpa reaches 806.8 here, far outside this station's usual range, but 7 of 7 neighbours are also at an extreme of their own range within 3 h (weather, not a fault).",
+      "kind": "extreme",
+      "confidence": "high",
+      "window_samples": 37,
+      "alternative": "a fault that happens to coincide with weather (unlikely when most neighbours agree)",
+      "correction": null,
+      "evidence": {
+        "z": -3.62,
+        "neighbours_confirming": 7,
+        "neighbours": 7
+      }
+    },
+    {
+      "station_id": "S02",
+      "channel": "pressure_hpa",
+      "start_utc": "2025-03-21 17:20",
+      "end_utc": "2025-04-11 23:50",
+      "issue": "pressure level shifted",
+      "action": "correct",
+      "note": "relative to the other stations pressure steps by +6.63 hPa at 2025-03-21 17:20; after elevation reduction the trusted segment sits -0.5 hPa from the neighbours (their spread is 0.5) and this one +7.6; subtract 6.63 hPa from this segment; volunteer note 2025-03-21: 'Pressure reading looked 'a bit off' to the science teacher'.",
+      "kind": "pressure_step",
+      "confidence": "high",
+      "window_samples": 3064,
+      "alternative": "the other side is the faulty one, or the new board also has a gain error (only a reference barometer can tell)",
+      "correction": {
+        "type": "offset",
+        "channel": "pressure_hpa",
+        "value": -6.63
+      },
+      "evidence": {
+        "step_hpa": 6.63,
+        "event_utc": "2025-03-21 17:20",
+        "trusted_segment": "2025-03-01 00:00 to 2025-03-21 17:10",
+        "trusted_because": "its sea-level-reduced pressure agrees best with the neighbours",
+        "trusted_sea_level_offset": -0.52,
+        "other_sea_level_offset": 7.62,
+        "neighbour_spread": 0.5,
+        "log_entry": "2025-03-21: Pressure reading looked \"a bit off\" to the science teacher. Swapped the pressure board with the spare from the cupboard (around 11 am). Didnt calibrate, didnt have the kit."
+      }
+    },
+    {
+      "station_id": "S02",
+      "channel": "rain_mm",
+      "start_utc": "2025-03-30 01:50",
+      "end_utc": "2025-03-30 07:50",
+      "issue": "extreme but real",
+      "action": "keep",
+      "note": "6-hour rain total reaches 14.8 here, far outside this station's usual range, but 6 of 7 neighbours are also at an extreme of their own range within 3 h (weather, not a fault).",
+      "kind": "extreme",
+      "confidence": "high",
+      "window_samples": 37,
+      "alternative": "a fault that happens to coincide with weather (unlikely when most neighbours agree)",
+      "correction": null,
+      "evidence": {
+        "z": 9.33,
+        "neighbours_confirming": 6,
+        "neighbours": 7
+      }
+    },
+    {
+      "station_id": "S03",
+      "channel": "temp_c",
+      "start_utc": "2025-03-05 14:20",
+      "end_utc": "2025-03-05 14:20",
+      "issue": "isolated spike",
+      "action": "exclude",
+      "note": "-40 where the neighbouring samples are about -3.5 (a common sensor error code); the series is back to normal at the next sample; volunteer note 2025-03-06: 'Routine check'.",
+      "kind": "spike",
+      "confidence": "high",
+      "window_samples": 1,
+      "alternative": "a real brief excursion (very unlikely at this size and duration)",
+      "correction": null,
+      "evidence": {
+        "value": -40.0,
+        "neighbour_median": -3.5,
+        "log_entry": "2025-03-06: Routine check. Nothing to report. Spider webs on the radiation shield, brushed off."
+      }
+    },
+    {
+      "station_id": "S03",
+      "channel": "temp_c",
+      "start_utc": "2025-03-12 03:40",
+      "end_utc": "2025-03-12 03:40",
+      "issue": "isolated spike",
+      "action": "exclude",
+      "note": "85 where the neighbouring samples are about 7.3 (a common sensor error code); the series is back to normal at the next sample.",
+      "kind": "spike",
+      "confidence": "high",
+      "window_samples": 1,
+      "alternative": "a real brief excursion (very unlikely at this size and duration)",
+      "correction": null,
+      "evidence": {
+        "value": 85.0,
+        "neighbour_median": 7.3
+      }
+    },
+    {
+      "station_id": "S03",
+      "channel": "temp_c",
+      "start_utc": "2025-03-18 06:00",
+      "end_utc": "2025-03-21 14:00",
+      "issue": "sensor stuck at one value",
+      "action": "exclude",
+      "note": "temp_c reads exactly 6.5 for 481 samples (80 h) while the other stations moved by 22.1; a real value does not stay this constant.",
+      "kind": "stuck",
+      "confidence": "high",
+      "window_samples": 481,
+      "alternative": "a genuinely calm, stable period (ruled out by the neighbours' movement)",
+      "correction": null,
+      "evidence": {
+        "value": 6.5,
+        "samples": 481,
+        "neighbour_range": 22.1
+      }
+    },
+    {
+      "station_id": "S03",
+      "channel": "temp_c",
+      "start_utc": "2025-04-02 22:10",
+      "end_utc": "2025-04-02 22:10",
+      "issue": "isolated spike",
+      "action": "exclude",
+      "note": "-40 where the neighbouring samples are about 8.6 (a common sensor error code); the series is back to normal at the next sample.",
+      "kind": "spike",
+      "confidence": "high",
+      "window_samples": 1,
+      "alternative": "a real brief excursion (very unlikely at this size and duration)",
+      "correction": null,
+      "evidence": {
+        "value": -40.0,
+        "neighbour_median": 8.6
+      }
+    },
+    {
+      "station_id": "S03",
+      "channel": "temp_c",
+      "start_utc": "2025-04-08 09:50",
+      "end_utc": "2025-04-08 09:50",
+      "issue": "isolated spike",
+      "action": "exclude",
+      "note": "85 where the neighbouring samples are about 0.7 (a common sensor error code); the series is back to normal at the next sample; volunteer note 2025-04-09: 'Routine check'.",
+      "kind": "spike",
+      "confidence": "high",
+      "window_samples": 1,
+      "alternative": "a real brief excursion (very unlikely at this size and duration)",
+      "correction": null,
+      "evidence": {
+        "value": 85.0,
+        "neighbour_median": 0.7,
+        "log_entry": "2025-04-09: Routine check. All good."
+      }
+    },
+    {
+      "station_id": "S04",
+      "channel": "temp_c",
+      "start_utc": "2025-03-07 00:00",
+      "end_utc": "2025-03-16 23:50",
+      "issue": "possible early stage of warm bias",
+      "action": "keep",
+      "note": "a ramp fit places the start of the sun-linked drift as early as 2025-03-07, but the error before 2025-03-17 is not distinguishable from day-to-day scatter, so the data are kept.",
+      "kind": "bias_uncertain",
+      "confidence": "low",
+      "window_samples": 1440,
+      "alternative": "the bias had already started and these days are slightly warm",
+      "correction": null,
+      "evidence": {}
+    },
+    {
+      "station_id": "S04",
+      "channel": "temp_c",
+      "start_utc": "2025-03-17 00:00",
+      "end_utc": "2025-04-11 23:50",
+      "issue": "daytime warm bias (sun-linked)",
+      "action": "exclude",
+      "note": "error per 1000 W/m2 of sunshine against the other stations climbs from about 0.2 to 5.7 C by the last day (trend 0.16 C/day vs at most 0.12 elsewhere), so daytime temperatures read too warm; the 5-day median stays above the early level from 2025-03-17, but the true onset is uncertain (a ramp fit suggests 2025-03-07); volunteer note 2025-03-15: 'Garden committee repainted the fence and the post the shield is on'.",
+      "kind": "radiation_bias",
+      "confidence": "medium",
+      "window_samples": 3744,
+      "alternative": "a real warm microclimate that developed at the site, or an unrelated drift",
+      "correction": null,
+      "evidence": {
+        "persistent_from": "2025-03-17 00:00",
+        "fitted_onset": "2025-03-07 00:00",
+        "early_level": 0.15,
+        "margin": 1.45,
+        "final": 5.75,
+        "slope_per_day": 0.16,
+        "c_per_kwm2": 3.04,
+        "other_station_trend_max_abs": 0.119,
+        "sse_ratio": 0.54,
+        "event_utc": "2025-03-17 00:00",
+        "log_entry": "2025-03-15: Garden committee repainted the fence and the post the shield is on. Looks great, nice and white."
+      }
+    },
+    {
+      "station_id": "S04",
+      "channel": "rain_mm",
+      "start_utc": "2025-03-29 03:00",
+      "end_utc": "2025-04-02 16:30",
+      "issue": "rain gauge blocked, then dumped",
+      "action": "exclude",
+      "note": "reads 0.0 mm from 2025-03-29 03:00 while 3+ neighbours record rain (median 31 mm over the stretch), then 33.4 mm arrives in 3 samples (neighbour maximum is 1.2 mm per sample); timing is lost but the window total is roughly right; the blockage may have started as early as 2025-03-23 05:50; volunteer note 2025-04-02: 'Rain gauge funnel was full of leaves and a bit of a bird nest'.",
+      "kind": "rain_clog",
+      "confidence": "high",
+      "window_samples": 658,
+      "alternative": "the storm genuinely missed this site (ruled out when most neighbours were wet)",
+      "correction": null,
+      "evidence": {
+        "dump_mm": 33.4,
+        "dump_start": "2025-04-02 16:10",
+        "last_rain_before": "2025-03-23 05:50",
+        "own_total_mm": 0.0,
+        "neighbour_median_total_mm": 31.2,
+        "event_utc": "2025-04-02 16:10",
+        "log_entry": "2025-04-02: Rain gauge funnel was full of leaves and a bit of a bird nest. Cleaned it out around 10."
+      }
+    },
+    {
+      "station_id": "S05",
+      "channel": "metadata",
+      "start_utc": "2025-03-01 00:00",
+      "end_utc": "2025-04-11 23:00",
+      "issue": "install-sheet position disagrees with GPS",
+      "action": "correct",
+      "note": "stations.csv says 39.5700,-104.8957 but 982 valid GPS fixes (spread 3 m) say 39.7540,-104.8957, 20.5 km away; use the GPS position; GPS altitude 1644 m vs sheet 1644 m, so the receiver is at the right station.",
+      "kind": "position",
+      "confidence": "high",
+      "window_samples": 6043,
+      "alternative": "the GPS could be wrong, but this many consistent fixes make that unlikely",
+      "correction": {
+        "type": "position",
+        "lat": 39.75395,
+        "lon": -104.89569
+      },
+      "evidence": {
+        "distance_km": 20.45,
+        "fixes": 982,
+        "spread_m": 2.8,
+        "share_of_fixes_far_from_median": 0.0
+      }
+    },
+    {
+      "station_id": "S05",
+      "channel": "rh_pct",
+      "start_utc": "2025-03-07 12:00",
+      "end_utc": "2025-03-11 00:00",
+      "issue": "humidity pinned at saturation",
+      "action": "exclude",
+      "note": "RH stays at 99-105% for 505 samples (84 h) with 451 reading(s) above 100% while the other stations are saturated only 2% of the time and correlate -0.62 with this one.",
+      "kind": "rh_pinned",
+      "confidence": "high",
+      "window_samples": 505,
+      "alternative": "local fog or dew (ruled out when neighbours are not saturated and daytime sunshine is present)",
+      "correction": null,
+      "evidence": {
+        "samples": 505,
+        "above_100": 451,
+        "neighbour_saturated_share": 0.016,
+        "corr_with_network": -0.62
+      }
+    },
+    {
+      "station_id": "S05",
+      "channel": "wind_kmh",
+      "start_utc": "2025-03-19 12:30",
+      "end_utc": "2025-03-19 18:30",
+      "issue": "extreme but real",
+      "action": "keep",
+      "note": "wind_kmh reaches 41.3 here, far outside this station's usual range, but 6 of 7 neighbours are also at an extreme of their own range within 3 h (weather, not a fault).",
+      "kind": "extreme",
+      "confidence": "high",
+      "window_samples": 37,
+      "alternative": "a fault that happens to coincide with weather (unlikely when most neighbours agree)",
+      "correction": null,
+      "evidence": {
+        "z": 6.85,
+        "neighbours_confirming": 6,
+        "neighbours": 7
+      }
+    },
+    {
+      "station_id": "S06",
+      "channel": "wind_kmh",
+      "start_utc": "2025-03-18 23:10",
+      "end_utc": "2025-03-19 05:10",
+      "issue": "extreme but real",
+      "action": "keep",
+      "note": "wind_kmh reaches 61.3 here, far outside this station's usual range, but 7 of 7 neighbours are also at an extreme of their own range within 3 h (weather, not a fault).",
+      "kind": "extreme",
+      "confidence": "high",
+      "window_samples": 37,
+      "alternative": "a fault that happens to coincide with weather (unlikely when most neighbours agree)",
+      "correction": null,
+      "evidence": {
+        "z": 8.94,
+        "neighbours_confirming": 7,
+        "neighbours": 7
+      }
+    },
+    {
+      "station_id": "S06",
+      "channel": "all",
+      "start_utc": "2025-03-24 16:10",
+      "end_utc": "2025-04-11 23:50",
+      "issue": "logger clock wrong",
+      "action": "correct",
+      "note": "GPS RMC time says the logger clock is 6.00 h behind UTC on 435 valid fixes (logger stamps 2025-03-24 10:10 to 2025-04-11 17:50); add 6.00 h to timestamp_utc; times here are corrected UTC; volunteer note 2025-03-24: 'Battery was flat after the cloudy week'.",
+      "kind": "clock",
+      "confidence": "high",
+      "window_samples": 2639,
+      "alternative": "the logger may now be showing local time instead of UTC (cannot be verified from the data)",
+      "correction": {
+        "type": "timestamp_shift_min",
+        "value": 360.0
+      },
+      "evidence": {
+        "offset_min": -360.0,
+        "agreeing_fixes": 435,
+        "event_utc": "2025-03-24 16:10",
+        "first_logger_stamp": "2025-03-24 10:10",
+        "log_entry": "2025-03-24: Battery was flat after the cloudy week. Swapped battery, logger rebooted and the clock showed the right time on the screen so I left it."
+      }
+    },
+    {
+      "station_id": "S07",
+      "channel": "wind_kmh",
+      "start_utc": "2025-03-26 15:40",
+      "end_utc": "2025-04-11 23:50",
+      "issue": "wind speed scale changed",
+      "action": "correct",
+      "note": "wind averages 0.28x the network median here vs 1.04x in the trusted segment (factor 3.67, within 2% of the m/s logged as km/h factor 3.6); correlation with the network is 0.58 before and 0.58 after, so the shape is unchanged; multiply by 3.6; volunteer note 2025-03-26: 'Old anemometer cups cracked'.",
+      "kind": "wind_scale",
+      "confidence": "high",
+      "window_samples": 2354,
+      "alternative": "a less sensitive replacement sensor (a gain error, not a unit change); only a handheld comparison can separate them",
+      "correction": {
+        "type": "scale",
+        "channel": "wind_kmh",
+        "value": 3.6
+      },
+      "evidence": {
+        "ratio_trusted": 1.038,
+        "ratio_changed": 0.283,
+        "factor": 3.672,
+        "nearest_unit_factor": 3.6,
+        "relative_error": 0.02,
+        "corr_trusted": 0.58,
+        "corr_changed": 0.58,
+        "event_utc": "2025-03-26 15:40",
+        "log_entry": "2025-03-26: Old anemometer cups cracked. Fitted the new anemometer from the spares box (different brand, plugs into the same port). Spinning fine."
+      }
+    },
+    {
+      "station_id": "S08",
+      "channel": "all",
+      "start_utc": "2025-03-16 14:00",
+      "end_utc": "2025-03-18 01:30",
+      "issue": "gap in records",
+      "action": "exclude",
+      "note": "no records for 35.7 h (214 samples) between 2025-03-16 13:50 and 2025-03-18 01:40; leave empty, do not interpolate; volunteer note 2025-03-17: 'Data stopped showing up on the website since yesterday morning'.",
+      "kind": "gap",
+      "confidence": "high",
+      "window_samples": 214,
+      "alternative": "",
+      "correction": null,
+      "evidence": {
+        "missing_samples": 214,
+        "log_entry": "2025-03-17: Data stopped showing up on the website since yesterday morning. Topped up the SIM data plan, came back in the evening."
+      }
+    },
+    {
+      "station_id": "S08",
+      "channel": "all",
+      "start_utc": "2025-04-05 00:00",
+      "end_utc": "2025-04-05 23:50",
+      "issue": "repeated rows",
+      "action": "correct",
+      "note": "144 row(s) at file rows 5836-5979 are exact repeats of rows already logged; remove only the repeated rows and keep the first copy, whose values remain usable; volunteer note 2025-04-05: 'Website showed the same day twice'.",
+      "kind": "duplicate",
+      "confidence": "high",
+      "window_samples": 144,
+      "alternative": "",
+      "correction": {
+        "type": "drop_repeated_rows",
+        "file_rows": [
+          5836,
+          5979
+        ]
+      },
+      "evidence": {
+        "rows": 144,
+        "identical": true,
+        "log_entry": "2025-04-05: Website showed the same day twice? Ignored, probably the website."
+      }
+    }
+  ],
+  "observations": {
+    "raw_rows": 48314,
+    "unique_stamps": 48170,
+    "expected": 48384,
+    "missing_values_by_channel": {
+      "temp_c": 214,
+      "rh_pct": 214,
+      "pressure_hpa": 214,
+      "wind_kmh": 214,
+      "wind_dir_deg": 214,
+      "rain_mm": 214,
+      "ghi_wm2": 214
+    }
+  },
+  "maintenance": [
+    {
+      "date": "2025-03-02",
+      "station_id": "S01",
+      "text": "Hiked up after the snow. Cleared snow off the solar panel, everything blinking normally.",
+      "local_hour": null,
+      "flags_nearby": []
+    },
+    {
+      "date": "2025-03-06",
+      "station_id": "S03",
+      "text": "Routine check. Nothing to report. Spider webs on the radiation shield, brushed off.",
+      "local_hour": null,
+      "flags_nearby": [
+        {
+          "issue": "isolated spike",
+          "channel": "temp_c",
+          "action": "exclude",
+          "start_utc": "2025-03-05 14:20",
+          "starts_within_days_of_note": true
+        }
+      ]
+    },
+    {
+      "date": "2025-03-10",
+      "station_id": "S05",
+      "text": "Kids asked why the humidity says 100 all week when it's sunny. Told them I'd ask someone.",
+      "local_hour": null,
+      "flags_nearby": [
+        {
+          "issue": "humidity pinned at saturation",
+          "channel": "rh_pct",
+          "action": "exclude",
+          "start_utc": "2025-03-07 12:00",
+          "starts_within_days_of_note": false
+        }
+      ]
+    },
+    {
+      "date": "2025-03-15",
+      "station_id": "S04",
+      "text": "Garden committee repainted the fence and the post the shield is on. Looks great, nice and white.",
+      "local_hour": null,
+      "flags_nearby": [
+        {
+          "issue": "possible early stage of warm bias",
+          "channel": "temp_c",
+          "action": "keep",
+          "start_utc": "2025-03-07 00:00",
+          "starts_within_days_of_note": false
+        },
+        {
+          "issue": "daytime warm bias (sun-linked)",
+          "channel": "temp_c",
+          "action": "exclude",
+          "start_utc": "2025-03-17 00:00",
+          "starts_within_days_of_note": true
+        }
+      ]
+    },
+    {
+      "date": "2025-03-17",
+      "station_id": "S08",
+      "text": "Data stopped showing up on the website since yesterday morning. Topped up the SIM data plan, came back in the evening.",
+      "local_hour": null,
+      "flags_nearby": [
+        {
+          "issue": "gap in records",
+          "channel": "all",
+          "action": "exclude",
+          "start_utc": "2025-03-16 14:00",
+          "starts_within_days_of_note": true
+        }
+      ]
+    },
+    {
+      "date": "2025-03-21",
+      "station_id": "S02",
+      "text": "Pressure reading looked \"a bit off\" to the science teacher. Swapped the pressure board with the spare from the cupboard (around 11 am). Didnt calibrate, didnt have the kit.",
+      "local_hour": 11,
+      "flags_nearby": [
+        {
+          "issue": "pressure level shifted",
+          "channel": "pressure_hpa",
+          "action": "correct",
+          "start_utc": "2025-03-21 17:20",
+          "starts_within_days_of_note": true
+        }
+      ]
+    },
+    {
+      "date": "2025-03-24",
+      "station_id": "S06",
+      "text": "Battery was flat after the cloudy week. Swapped battery, logger rebooted and the clock showed the right time on the screen so I left it.",
+      "local_hour": null,
+      "flags_nearby": [
+        {
+          "issue": "logger clock wrong",
+          "channel": "all",
+          "action": "correct",
+          "start_utc": "2025-03-24 16:10",
+          "starts_within_days_of_note": true
+        }
+      ]
+    },
+    {
+      "date": "2025-03-26",
+      "station_id": "S07",
+      "text": "Old anemometer cups cracked. Fitted the new anemometer from the spares box (different brand, plugs into the same port). Spinning fine.",
+      "local_hour": null,
+      "flags_nearby": [
+        {
+          "issue": "wind speed scale changed",
+          "channel": "wind_kmh",
+          "action": "correct",
+          "start_utc": "2025-03-26 15:40",
+          "starts_within_days_of_note": true
+        }
+      ]
+    },
+    {
+      "date": "2025-03-31",
+      "station_id": "S01",
+      "text": "Snowed in, could not get up. Data still coming in.",
+      "local_hour": null,
+      "flags_nearby": [
+        {
+          "issue": "extreme but real",
+          "channel": "rain_mm",
+          "action": "keep",
+          "start_utc": "2025-03-29 06:40",
+          "starts_within_days_of_note": true
+        }
+      ]
+    },
+    {
+      "date": "2025-04-02",
+      "station_id": "S04",
+      "text": "Rain gauge funnel was full of leaves and a bit of a bird nest. Cleaned it out around 10.",
+      "local_hour": 10,
+      "flags_nearby": [
+        {
+          "issue": "daytime warm bias (sun-linked)",
+          "channel": "temp_c",
+          "action": "exclude",
+          "start_utc": "2025-03-17 00:00",
+          "starts_within_days_of_note": false
+        },
+        {
+          "issue": "rain gauge blocked, then dumped",
+          "channel": "rain_mm",
+          "action": "exclude",
+          "start_utc": "2025-03-29 03:00",
+          "starts_within_days_of_note": false
+        }
+      ]
+    },
+    {
+      "date": "2025-04-05",
+      "station_id": "S08",
+      "text": "Website showed the same day twice? Ignored, probably the website.",
+      "local_hour": null,
+      "flags_nearby": [
+        {
+          "issue": "repeated rows",
+          "channel": "all",
+          "action": "correct",
+          "start_utc": "2025-04-05 00:00",
+          "starts_within_days_of_note": true
+        }
+      ]
+    },
+    {
+      "date": "2025-04-09",
+      "station_id": "S03",
+      "text": "Routine check. All good.",
+      "local_hour": null,
+      "flags_nearby": [
+        {
+          "issue": "isolated spike",
+          "channel": "temp_c",
+          "action": "exclude",
+          "start_utc": "2025-04-08 09:50",
+          "starts_within_days_of_note": true
+        }
+      ]
+    }
+  ],
+  "unusable_stations": {},
+  "outputs": {
+    "flags_csv_sha256": "cbc7a4893d14fec0e80e5802e62c9ea050a0017b2a69fececac620015238f8f7"
+  }
+}
