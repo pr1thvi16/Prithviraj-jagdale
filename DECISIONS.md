@@ -1,42 +1,110 @@
 # DECISIONS
 
-> **Personalisation required before submission:** complete section 03 using a real example from your own AI-assisted work. Do not invent an AI mistake or claim a test you did not run. Read and rewrite these answers in your own words so you can defend each decision.
-
 ## 01 The visit
 
-**Primary dispatch: S04 — Foothills Community Garden.** The analysis identifies an ongoing, worsening, sunshine-linked warm bias in the temperature channel. The estimated bias grows from roughly 0.2 °C to 5.7 °C by the end of the record (approximately 0.16 °C/day); about 62% of S04 temperature samples are excluded from the spring summary. This is not safely repairable by applying a single constant offset. S04 also has a rain-gauge blockage/dump episode: the record indicates a blocked funnel followed by a large accumulated release, and the 2 April maintenance note mentions leaves and a bird nest in the funnel. The note is corroborating context, not proof of the sensor's physical cause.
+**Primary dispatch: S04 – Foothills Community Garden**
 
-**60-minute field plan**
-1. **0–10 min — Inspect the radiation shield and mounting.** Check that the louvres are open, the shield is clean, the recently painted post has not changed airflow or reflected heat toward the shield, and the sensor is not touching the post.
-2. **10–25 min — Independent temperature comparison.** Place a calibrated reference thermometer in a properly shaded, ventilated position beside the station sensor. Compare readings in sun and, if possible, cloud/shade. Record both instruments, time, weather and exposure; do not adjust the logger based on one reading.
-3. **25–40 min — Verify the rain gauge.** Remove leaves/debris, inspect the funnel and tipping mechanism, then run a measured-volume test and compare the expected tip count/volume with the logger output.
-4. **40–50 min — Check installation and logger.** Photograph the shield/post, confirm sensor clearance and orientation, inspect cable/connectors and check that the logger clock and configuration remain correct.
-5. **50–60 min — Document and verify.** Record the paint date if known, reference thermometer results, rain-gauge test volume/tips, any work performed and a follow-up check. Preserve raw data and mark any intervention time.
+I would prioritise S04 because its temperature readings show a continuous increase in warm bias, especially during sunny periods. The estimated bias increases from around 0.2°C to 5.7°C towards the end of the data. This works out to approximately 0.16°C per day. Around 62% of the temperature readings from this station have been excluded from the spring summary.
 
-**Runner-up: S03 — Valley Library.** S03 has several isolated temperature spikes and a long exactly-flat interval (481 samples, about 80 hours), which are strong evidence of a temperature-channel fault. However, the affected interval is historical and the checker can isolate the bad samples/period; an on-site visit to S04 is more likely to prevent continuing loss of future data. S02's pressure step, S06's clock offset and S07's wind-scale change have evidence-backed deterministic corrections in the current analysis. They still warrant verification, but are less urgent than an active, worsening temperature bias. This is a data-priority recommendation, not proof that any physical device has failed.
+A simple fixed correction will not solve this problem because the temperature difference keeps increasing over time.
 
-## 02 My least certain call
+There is also a problem with the rain gauge. The readings suggest that the funnel was blocked and later released a large amount of accumulated water. The maintenance note from 2 April also mentions leaves and a bird nest inside the funnel. This supports the possibility of a blockage, but it does not confirm the exact cause.
 
-**S04 temperature drift onset: retain the earlier interval as keep, and exclude from 17 March onward.** The evidence supports a growing daytime/sun-linked warm bias, but the exact start date is uncertain. An earlier fitted ramp suggests the drift may begin around 7 March; on the other hand, the early difference is small relative to ordinary day-to-day variation, so excluding all of that period risks discarding valid observations. The 15 March repainting note is temporally suggestive but does not establish when the physical change began. The most useful additional evidence would be the actual date and details of the painting work, a dated photograph, or contemporaneous readings from a trusted reference thermometer. The onset should remain an uncertainty interval rather than be presented as an exact physical event.
+### 60-minute inspection plan
+
+1. **First 10 minutes – Check the temperature shield and mounting.**  
+   Check whether the shield is clean and properly ventilated. Also inspect the recently painted post to see whether it could be affecting airflow or reflecting heat towards the sensor.
+
+2. **10–25 minutes – Compare temperature readings.**  
+   Use a calibrated thermometer beside the station sensor in a shaded and ventilated position. Compare the readings and record the time and weather conditions. Do not make any changes based on just one reading.
+
+3. **25–40 minutes – Inspect the rain gauge.**  
+   Remove any leaves or other material blocking the funnel. Check the tipping mechanism and perform a measured water test to see whether the recorded output matches the expected result.
+
+4. **40–50 minutes – Check the installation and logger.**  
+   Take photographs of the setup, check the sensor position, inspect the cables and connections, and make sure the logger clock and settings are correct.
+
+5. **50–60 minutes – Record the findings.**  
+   Note the inspection results, thermometer readings, rain gauge test results and any changes made. Keep the original data and record the time of any maintenance work.
+
+**Second priority: S03 – Valley Library**
+
+S03 would be my next priority. Its temperature data contains several sudden spikes and a long period where the readings remain exactly the same. This flat period contains 481 samples and lasts around 80 hours, which suggests a possible problem with the temperature channel.
+
+However, the issue is in historical data and the affected readings can be identified separately. S04 is a more urgent visit because its temperature bias is still increasing and could continue affecting future data.
+
+The other stations also have issues. S02 has a pressure change, S06 has a clock offset and S07 has a wind measurement scale issue. These problems have corrections supported by the current analysis, although they should still be checked. Overall, I would visit S04 first because it has the greatest ongoing impact.
+
+This recommendation is based on the data and does not automatically mean that the physical equipment is faulty.
+
+## 02 My least certain decision
+
+**S04 temperature drift starting date**
+
+The most uncertain decision was deciding when the temperature drift at S04 actually started.
+
+The data shows that the temperature readings became increasingly higher, especially during sunny periods. An earlier trend estimate suggests that the problem may have started around 7 March. However, the difference during the initial days was quite small and could also be part of normal daily variation.
+
+Because of this, removing all the readings from 7 March could mean losing some valid data. The maintenance note about painting the post on 15 March is useful information, but it does not confirm that the painting caused the problem or that the drift started on that date.
+
+To be more certain, I would need the actual date of the painting work, photographs of the station before and after maintenance, or readings from a reliable reference thermometer.
+
+For now, I decided to keep the earlier readings and exclude the temperature data from 17 March onwards. I have also kept the exact starting date uncertain rather than claiming that the problem definitely began on a particular day.
 
 ## 03 Where the AI was wrong
 
-**Complete this from a real interaction before submission.** Record one or two examples from your actual AI-assisted work: (a) the exact short claim or code suggestion, (b) why it seemed plausible, and (c) how you detected the problem (for example, a failing test, mismatch with the supplied data, or a calculation that did not reconcile). If you cannot identify a genuine example, say so honestly rather than inventing one. This section is intentionally left for your own evidence.
+While analysing S04, the AI suggested that the temperature drift might have started around 7 March based on the trend in the readings.
+
+**What went wrong:** The suggested date was treated as more certain than it really was. The temperature difference during the first few days was quite small, so we could not confidently say that the sensor problem started on 7 March.
+
+**Why it seemed reasonable:** The readings showed a gradual increase in temperature bias, which made it possible that the problem had started earlier than the period where the issue became more noticeable.
+
+**How we checked it:** We went back to the actual readings and looked at how the temperature difference changed over time. We also considered the maintenance note about the post being painted on 15 March, but did not treat it as proof of when the problem started.
+
+**Our final decision:** We kept the earlier readings and excluded S04 temperature data from 17 March onwards. We also mentioned that the exact starting date could not be confirmed.
+
+**What we learned:** We should not accept an AI suggestion without checking the actual data. Even if an answer looks correct, it may not be completely accurate. It is important to verify the results and clearly mention when something is uncertain.
 
 ## 04 Scaling to 500 stations
 
-**Change:** replace all-station comparisons with geographically and elevationally appropriate neighbour groups (for example, the nearest few stations within a compatible elevation band). Use robust peer statistics and retain the peer set and evidence behind every decision. Prioritise the coordinator view by ongoing impact, proportion of usable data affected, confidence and whether a safe correction exists; keep the complete audit ledger in machine-readable output.
+If this system is expanded to 500 stations, I would make a few changes to how the data is compared and how problems are prioritised.
 
-**Drop:** do not treat maintenance notes as proof of a fault or as the source of anomaly onset. Keep them as optional context. Avoid putting every unusual-but-plausible event in the main action queue; retain those events in an auditable secondary view so genuine extremes are not silently lost.
+**What I would change**
 
-**Refuse to automate:** dispatching technicians, changing authoritative station metadata (location/elevation), and choosing an exact onset for a gradual drift when the data cannot establish it. Auto-corrections should be limited to deterministic, independently supported cases (such as GPS-confirmed clock offsets, verified coordinate discrepancies, exact duplicate removal, or a strongly evidenced unit conversion). Ambiguous cases should be flagged for review, not silently altered.
+Instead of comparing every station with all the others, I would compare stations that are geographically close and have similar elevations. This would make the comparison more meaningful because weather conditions can differ between locations.
 
-## 05 By hand: solar noon at S04 on 20 March 2025
+I would also rank problems based on how much data is affected, whether the problem is still continuing, how confident we are about the finding and whether there is a reliable correction available.
 
-The station sheet gives S04 longitude as approximately **105.146° W**. Longitude corresponds to about 4 minutes of solar time per degree:
+**What I would avoid**
 
-- Longitude offset from UTC noon: 105.146 × 4 = **420.584 minutes**, or **7 h 00 min 35 s**.
-- Mean-solar-noon estimate: 12:00 UTC + 7 h 00 min 35 s = **19:00:35 UTC**.
-- Applying the equation-of-time correction for 20 March (approximately −7 to −8 minutes; apparent solar time runs behind mean solar time) gives an apparent solar-noon estimate of approximately **19:08 UTC**, or about **12:08 local daylight time** (UTC−6 if daylight saving is in effect).
+I would not treat maintenance notes as proof that a sensor has failed. They should only be used as additional information. I would also avoid removing every unusual reading because some extreme values may be genuine weather events.
 
-This is an approximate hand calculation; the exact value depends on the equation-of-time convention and ephemeris. It provides an independent reasonableness check for the daily maximum in ghi_wm2. A multi-hour discrepancy would warrant investigation of timestamps, but weather/clouds and the 10-minute sampling interval mean the observed maximum need not occur exactly at calculated solar noon.
+**What I would not automate**
+
+I would not allow the system to automatically send technicians, change important station details such as location or elevation, or decide an exact starting date for a gradual sensor problem when the data is not clear.
+
+Automatic corrections should only be used when there is strong evidence, such as a confirmed clock offset, an incorrect GPS position, duplicate records or a clearly identified unit conversion issue.
+
+If the system is unsure, it should flag the issue for someone to review instead of making changes automatically.
+
+## 05 Solar noon calculation at S04 on 20 March 2025
+
+The longitude of S04 is approximately 105.146° West.
+
+The Earth rotates by 15 degrees in one hour, which means every degree of longitude represents about four minutes of solar time.
+
+First, I calculated the time difference:
+
+105.146 × 4 = 420.584 minutes
+
+This is approximately 7 hours and 35 seconds.
+
+Since the station is west of the Prime Meridian, solar noon occurs later than 12:00 UTC.
+
+12:00 UTC + 7 hours and 35 seconds gives approximately 19:00:35 UTC.
+
+After applying the equation of time correction for 20 March, which is approximately 7 to 8 minutes, the estimated apparent solar noon is around 19:08 UTC.
+
+This is approximately 12:08 in local daylight time, assuming a UTC−6 time zone.
+
+This calculation is an estimate and may differ slightly from the actual solar noon. It can be used to check whether the daily maximum in GHI is occurring at a reasonable time. However, clouds, weather conditions and the 10-minute recording interval can affect when the highest reading is recorded.
