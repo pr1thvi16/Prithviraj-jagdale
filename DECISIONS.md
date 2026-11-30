@@ -1,24 +1,42 @@
-<!-- DRAFT. The brief says to write this yourself and be ready to talk it through. Rewrite every answer in your own words, and fill in 03 from your real chats. Delete this comment. -->
 # DECISIONS
 
+> **Personalisation required before submission:** complete section 03 using a real example from your own AI-assisted work. Do not invent an AI mistake or claim a test you did not run. Read and rewrite these answers in your own words so you can defend each decision.
+
 ## 01 The visit
-**Station S04 (Foothills Community Garden).** It is the only station with a fault that is still going on, still getting worse, and cannot be repaired afterwards in software. Its temperature has a warm bias that grows with sunshine, from about 0.2 °C to 5.7 °C by the last day (about 0.16 °C/day), so 62% of its temperature data is excluded from the spring summary. The rain gauge also blocked on 29 March and then dumped 33 mm at once; the volunteer found leaves and a bird nest in the funnel on 2 April, so it will block again.
 
-In the hour: (1) first, look at the radiation shield on the freshly painted post. Check the louvres are not clogged or sealed by paint and that the shield is not touching or reflecting off the post. This is first because the bias starts around the repainting note of 15 March and it is the channel that matters most. (2) Hold a trusted thermometer in the shade next to the shield at midday and compare with the logger. A gap of several degrees in sun that disappears in cloud confirms the heating. (3) Clean the rain funnel and pour a measured cup of water through it to see the gauge tip. (4) Note the date the post was painted.
+**Primary dispatch: S04 — Foothills Community Garden.** The analysis identifies an ongoing, worsening, sunshine-linked warm bias in the temperature channel. The estimated bias grows from roughly 0.2 °C to 5.7 °C by the end of the record (approximately 0.16 °C/day); about 62% of S04 temperature samples are excluded from the spring summary. This is not safely repairable by applying a single constant offset. S04 also has a rain-gauge blockage/dump episode: the record indicates a blocked funnel followed by a large accumulated release, and the 2 April maintenance note mentions leaves and a bird nest in the funnel. The note is corroborating context, not proof of the sensor's physical cause.
 
-**Why not S03, the second best?** S03 had 4 spikes and an 80-hour stuck reading, which looks like a loose connection, but it lost about 8% of its temperature (485 of 6048 samples) and the fault has ended on its own. S02 (pressure board swap), S06 (clock) and S07 (wind scale) are fixed by arithmetic with a known factor. S05's humidity fault ended on 11 March, and its wrong position is a sheet error, fixed by editing the sheet. Only a person at S04 can recover future data.
+**60-minute field plan**
+1. **0–10 min — Inspect the radiation shield and mounting.** Check that the louvres are open, the shield is clean, the recently painted post has not changed airflow or reflected heat toward the shield, and the sensor is not touching the post.
+2. **10–25 min — Independent temperature comparison.** Place a calibrated reference thermometer in a properly shaded, ventilated position beside the station sensor. Compare readings in sun and, if possible, cloud/shade. Record both instruments, time, weather and exposure; do not adjust the logger based on one reading.
+3. **25–40 min — Verify the rain gauge.** Remove leaves/debris, inspect the funnel and tipping mechanism, then run a measured-volume test and compare the expected tip count/volume with the logger output.
+4. **40–50 min — Check installation and logger.** Photograph the shield/post, confirm sensor clearance and orientation, inspect cable/connectors and check that the logger clock and configuration remain correct.
+5. **50–60 min — Document and verify.** Record the paint date if known, reference thermometer results, rain-gauge test volume/tips, any work performed and a follow-up check. Preserve raw data and mark any intervention time.
+
+**Runner-up: S03 — Valley Library.** S03 has several isolated temperature spikes and a long exactly-flat interval (481 samples, about 80 hours), which are strong evidence of a temperature-channel fault. However, the affected interval is historical and the checker can isolate the bad samples/period; an on-site visit to S04 is more likely to prevent continuing loss of future data. S02's pressure step, S06's clock offset and S07's wind-scale change have evidence-backed deterministic corrections in the current analysis. They still warrant verification, but are less urgent than an active, worsening temperature bias. This is a data-priority recommendation, not proof that any physical device has failed.
 
 ## 02 My least certain call
-**S04 temp_c, 7 to 16 March, `keep`, with `exclude` from 17 March.** For an earlier start: a ramp fit puts the start of the drift at 7 March, so if that is right I keep about 10 days of slightly warm daytime data. For a later start: before 17 March the error is no bigger than ordinary day-to-day scatter, and cutting good data is also a cost. The 15 March painting note points at the middle. One fact would settle it: the actual date the post and shield were painted (or a reference thermometer reading showing when the shield started to read high, if the technician can find an old photo or paint date).
+
+**S04 temperature drift onset: retain the earlier interval as keep, and exclude from 17 March onward.** The evidence supports a growing daytime/sun-linked warm bias, but the exact start date is uncertain. An earlier fitted ramp suggests the drift may begin around 7 March; on the other hand, the early difference is small relative to ordinary day-to-day variation, so excluding all of that period risks discarding valid observations. The 15 March repainting note is temporally suggestive but does not establish when the physical change began. The most useful additional evidence would be the actual date and details of the painting work, a dated photograph, or contemporaneous readings from a trusted reference thermometer. The onset should remain an uncertainty interval rather than be presented as an exact physical event.
 
 ## 03 Where the AI was wrong
-TODO, write this yourself from your real chats. One or two moments where an AI gave you something plausible but wrong (a threshold, a formula, an explanation, a piece of code). Quote the line briefly and say how you noticed (a test failed, a number looked impossible, a station contradicted it). Do not invent one.
 
-## 04 Next year, 500 stations
-**Change:** compare each station with its nearest few neighbours (by distance and height) rather than "all other stations", since weather differs across 500 sites. Rank flags per station by how much usable data they remove and whether they are still active, and show the coordinator at most the top handful, not every flag. Keep the full list in the JSON.
-**Drop:** the "extreme but real" keep rows and other keeps in the main output, since nobody will read them, and the maintenance-note matching as a source of evidence, since notes are free text and often wrong.
-**Refuse to automate:** sending a technician; changing a station's recorded position or elevation; and cutting a slow drift like S04's backwards to a guessed start date. Those need a human who can look at the station. I would also only auto-apply corrections where GPS or a known unit factor confirms them, and otherwise exclude.
+**Complete this from a real interaction before submission.** Record one or two examples from your actual AI-assisted work: (a) the exact short claim or code suggestion, (b) why it seemed plausible, and (c) how you detected the problem (for example, a failing test, mismatch with the supplied data, or a calculation that did not reconcile). If you cannot identify a genuine example, say so honestly rather than inventing one. This section is intentionally left for your own evidence.
 
-## 05 By hand: when is the sun highest at S04 on 20 March 2025?
-S04 is at about 105.15° W (sheet and GPS agree). The sun covers 15° of longitude per hour, so local solar noon is 105.15 / 15 = 7.01 h = 7 h 01 min after 12:00 UTC, i.e. 19:01 UTC. Around the March equinox the real sun runs about 7 to 8 minutes behind the clock average (equation of time about -7.5 min), so noon comes that much later: about **19:08 UTC**. (In local time, MST = UTC-7, that is about 12:08.)
-Use here: the daily peak of sunshine (ghi_wm2) should fall within a few minutes of this time at every station. A logger whose sunshine peak is hours off has a wrong clock, which is an independent check on the GPS-based clock offset (S06) and tells me whether to trust a station's timestamps at all.
+## 04 Scaling to 500 stations
+
+**Change:** replace all-station comparisons with geographically and elevationally appropriate neighbour groups (for example, the nearest few stations within a compatible elevation band). Use robust peer statistics and retain the peer set and evidence behind every decision. Prioritise the coordinator view by ongoing impact, proportion of usable data affected, confidence and whether a safe correction exists; keep the complete audit ledger in machine-readable output.
+
+**Drop:** do not treat maintenance notes as proof of a fault or as the source of anomaly onset. Keep them as optional context. Avoid putting every unusual-but-plausible event in the main action queue; retain those events in an auditable secondary view so genuine extremes are not silently lost.
+
+**Refuse to automate:** dispatching technicians, changing authoritative station metadata (location/elevation), and choosing an exact onset for a gradual drift when the data cannot establish it. Auto-corrections should be limited to deterministic, independently supported cases (such as GPS-confirmed clock offsets, verified coordinate discrepancies, exact duplicate removal, or a strongly evidenced unit conversion). Ambiguous cases should be flagged for review, not silently altered.
+
+## 05 By hand: solar noon at S04 on 20 March 2025
+
+The station sheet gives S04 longitude as approximately **105.146° W**. Longitude corresponds to about 4 minutes of solar time per degree:
+
+- Longitude offset from UTC noon: 105.146 × 4 = **420.584 minutes**, or **7 h 00 min 35 s**.
+- Mean-solar-noon estimate: 12:00 UTC + 7 h 00 min 35 s = **19:00:35 UTC**.
+- Applying the equation-of-time correction for 20 March (approximately −7 to −8 minutes; apparent solar time runs behind mean solar time) gives an apparent solar-noon estimate of approximately **19:08 UTC**, or about **12:08 local daylight time** (UTC−6 if daylight saving is in effect).
+
+This is an approximate hand calculation; the exact value depends on the equation-of-time convention and ephemeris. It provides an independent reasonableness check for the daily maximum in ghi_wm2. A multi-hour discrepancy would warrant investigation of timestamps, but weather/clouds and the 10-minute sampling interval mean the observed maximum need not occur exactly at calculated solar noon.
