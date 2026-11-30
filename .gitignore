@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+/ridgeline_data_pack*/
+/ridgeline_data_pack*.zip
+*.zip
+/data/
+/gps/
+/stations.csv
+/maintenance_log.md
